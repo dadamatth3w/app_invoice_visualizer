@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional sample invoice for testing the viewer. All companies, NIPs and accounts are made up. -->
+<Faktura xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Naglowek>
+    <KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza>
+    <WariantFormularza>3</WariantFormularza>
+    <DataWytworzeniaFa>2026-11-28T10:15:00Z</DataWytworzeniaFa>
+    <SystemInfo>Przykładowy system</SystemInfo>
+  </Naglowek>
+  <Podmiot1>
+    <DaneIdentyfikacyjne>
+      <NIP>1111111111</NIP>
+      <Nazwa>Przykładowa Firma Sp. z o.o.</Nazwa>
+    </DaneIdentyfikacyjne>
+    <Adres>
+      <KodKraju>PL</KodKraju>
+      <AdresL1>ul. Testowa 1</AdresL1>
+      <AdresL2>00-001 Warszawa</AdresL2>
+    </Adres>
+    <DaneKontaktowe>
+      <Email>faktury@przyklad.test</Email>
+      <Telefon>+48 22 000 00 00</Telefon>
+    </DaneKontaktowe>
+  </Podmiot1>
+  <Podmiot2>
+    <DaneIdentyfikacyjne>
+      <NIP>2222222222</NIP>
+      <Nazwa>Nabywca Testowy S.A.</Nazwa>
+    </DaneIdentyfikacyjne>
+    <Adres>
+      <KodKraju>PL</KodKraju>
+      <AdresL1>al. Przykładowa 15/3</AdresL1>
+      <AdresL2>30-001 Kraków</AdresL2>
+    </Adres>
+    <NrKlienta>K-00042</NrKlienta>
+    <JST>2</JST>
+    <GV>2</GV>
+  </Podmiot2>
+  <Fa>
+    <KodWaluty>PLN</KodWaluty>
+    <P_1>2026-11-28</P_1>
+    <P_1M>Warszawa</P_1M>
+    <P_2>FV/2026/11/0158</P_2>
+    <P_6>2026-11-27</P_6>
+    <P_13_1>2500.00</P_13_1>
+    <P_14_1>575.00</P_14_1>
+    <P_13_2>100.00</P_13_2>
+    <P_14_2>8.00</P_14_2>
+    <P_13_7>300.00</P_13_7>
+    <P_15>3483.00</P_15>
+    <Adnotacje>
+      <P_16>2</P_16>
+      <P_17>2</P_17>
+      <P_18>2</P_18>
+      <P_18A>1</P_18A>
+      <Zwolnienie>
+        <P_19>1</P_19>
+        <P_19A>art. 43 ust. 1 pkt 29 lit. c ustawy o VAT</P_19A>
+      </Zwolnienie>
+      <NoweSrodkiTransportu>
+        <P_22N>1</P_22N>
+      </NoweSrodkiTransportu>
+      <P_23>2</P_23>
+      <PMarzy>
+        <P_PMarzyN>1</P_PMarzyN>
+      </PMarzy>
+    </Adnotacje>
+    <RodzajFaktury>VAT</RodzajFaktury>
+    <DodatkowyOpis>
+      <Klucz>Numer zamówienia</Klucz>
+      <Wartosc>ZAM/2026/889</Wartosc>
+    </DodatkowyOpis>
+    <FaWiersz>
+      <NrWierszaFa>1</NrWierszaFa>
+      <P_7>Usługa wdrożenia systemu – etap II</P_7>
+      <P_8A>usł.</P_8A>
+      <P_8B>1</P_8B>
+      <P_9A>2000.00</P_9A>
+      <P_11>2000.00</P_11>
+      <P_12>23</P_12>
+      <GTU>GTU_12</GTU>
+    </FaWiersz>
+    <FaWiersz>
+      <NrWierszaFa>2</NrWierszaFa>
+      <P_7>Licencja oprogramowania (12 mies.)</P_7>
+      <Indeks>LIC-12</Indeks>
+      <P_8A>szt.</P_8A>
+      <P_8B>2</P_8B>
+      <P_9A>250.00</P_9A>
+      <P_11>500.00</P_11>
+      <P_12>23</P_12>
+    </FaWiersz>
+    <FaWiersz>
+      <NrWierszaFa>3</NrWierszaFa>
+      <P_7>Catering podczas szkolenia</P_7>
+      <P_8A>os.</P_8A>
+      <P_8B>4</P_8B>
+      <P_9A>25.00</P_9A>
+      <P_11>100.00</P_11>
+      <P_12>8</P_12>
+    </FaWiersz>
+    <FaWiersz>
+      <NrWierszaFa>4</NrWierszaFa>
+      <P_7>Szkolenie zawodowe pracowników</P_7>
+      <P_8A>godz.</P_8A>
+      <P_8B>3</P_8B>
+      <P_9A>100.00</P_9A>
+      <P_11>300.00</P_11>
+      <P_12>zw</P_12>
+    </FaWiersz>
+    <Platnosc>
+      <TerminPlatnosci>
+        <Termin>2026-12-12</Termin>
+      </TerminPlatnosci>
+      <FormaPlatnosci>6</FormaPlatnosci>
+      <RachunekBankowy>
+        <NrRB>00000000000000000000000000</NrRB>
+        <NazwaBanku>Bank Przykładowy S.A.</NazwaBanku>
+      </RachunekBankowy>
+    </Platnosc>
+  </Fa>
+  <Stopka>
+    <Informacje>
+      <StopkaFaktury>Dziękujemy za współpracę. Faktura wystawiona w KSeF.</StopkaFaktury>
+    </Informacje>
+    <Rejestry>
+      <KRS>0000000000</KRS>
+      <REGON>000000000</REGON>
+    </Rejestry>
+  </Stopka>
+</Faktura>

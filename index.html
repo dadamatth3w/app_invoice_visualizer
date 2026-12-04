@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Strict CSP: no external scripts. Loosen script-src/frame-src/img-src when adding AdSense. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Podgląd faktury KSeF – otwórz plik XML online, bez wysyłania | Darmowa przeglądarka FA(3)</title>
+  <meta name="description" content="Darmowy podgląd faktur KSeF. Otwórz plik XML (FA(3) i FA(2)), zobacz fakturę w czytelnej formie i zapisz ją jako PDF. Plik nie opuszcza Twojego komputera.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#tool">Przejdź do narzędzia</a>
+
+  <header class="site-head">
+    <div class="wrap">
+      <p class="logo">Podgląd<span>KSeF</span></p>
+      <nav aria-label="Sekcje strony">
+        <a href="#jak">Jak to działa</a>
+        <a href="#faq">Pytania</a>
+        <a href="#prywatnosc">Prywatność</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <h1>Podgląd faktury KSeF z pliku XML</h1>
+      <p class="lead">Wczytaj fakturę ustrukturyzowaną (FA(3) lub FA(2)) i zobacz ją jak zwykłą fakturę. Możesz ją wydrukować albo zapisać jako PDF.</p>
+      <p class="privacy-pill">🔒 Plik jest odczytywany tylko w Twojej przeglądarce – nie wysyłamy go na żaden serwer.</p>
+    </section>
+
+    <section id="tool" class="wrap tool" aria-label="Narzędzie do podglądu faktur">
+      <label id="dropzone" class="dropzone" for="file-input">
+        <input id="file-input" type="file" accept=".xml,application/xml,text/xml" multiple>
+        <span class="dz-icon" aria-hidden="true">📄</span>
+        <span class="dz-title">Przeciągnij tutaj plik XML faktury</span>
+        <span class="dz-sub">albo <u>kliknij, aby wybrać</u> · możesz wczytać kilka plików naraz</span>
+      </label>
+      <p class="samples">Nie masz pliku pod ręką? Zobacz przykład:
+        <button type="button" class="link" data-sample="przyklady/faktura-vat-fa3.xml">faktura VAT</button> ·
+        <button type="button" class="link" data-sample="przyklady/faktura-korygujaca-eur-fa3.xml">korekta w EUR</button>
+      </p>
+
+      <div id="results-toolbar" class="results-toolbar" hidden>
+        <span id="results-count"></span>
+        <span class="spacer"></span>
+        <button type="button" id="print-all" class="btn">Drukuj wszystkie</button>
+        <button type="button" id="clear-all" class="btn ghost">Wyczyść</button>
+      </div>
+      <div id="results" class="results" aria-live="polite"></div>
+    </section>
+
+    <!-- Ad slot (below the tool). Insert the AdSense unit here once the site is approved. -->
+    <div class="ad-slot wrap" aria-hidden="true"></div>
+
+    <section id="jak" class="wrap content">
+      <h2>Jak to działa</h2>
+      <ol class="steps">
+        <li><strong>Pobierz plik XML</strong> faktury z KSeF (np. z Aplikacji Podatnika KSeF, z programu księgowego albo z załącznika e-maila).</li>
+        <li><strong>Upuść plik</strong> w polu powyżej. Narzędzie odczyta dane sprzedawcy, nabywcy, pozycje, stawki VAT, adnotacje i płatność.</li>
+        <li><strong>Wydrukuj lub zapisz PDF</strong> przyciskiem „Drukuj / zapisz PDF” (w oknie drukowania wybierz „Zapisz jako PDF”).</li>
+      </ol>
+    </section>
+
+    <section id="faq" class="wrap content">
+      <h2>Najczęstsze pytania</h2>
+      <details>
+        <summary>Jak otworzyć plik XML faktury z KSeF?</summary>
+        <p>Faktura w KSeF to plik XML zgodny ze schematem FA(3). Przeglądarka internetowa pokaże go tylko jako kod. Wczytaj go w tym narzędziu, a zobaczysz czytelną fakturę z tabelą pozycji i podsumowaniem VAT.</p>
+      </details>
+      <details>
+        <summary>Czy moja faktura jest gdzieś wysyłana?</summary>
+        <p>Nie. Plik jest czytany przez JavaScript bezpośrednio w Twojej przeglądarce. Strona nie ma serwera, który przyjmowałby pliki – możesz to sprawdzić, odłączając internet po załadowaniu strony.</p>
+      </details>
+      <details>
+        <summary>Jakie wersje faktur są obsługiwane?</summary>
+        <p>Struktura FA(3), obowiązująca w KSeF od 2026 r., oraz starsza FA(2). Elementy, których narzędzie nie zna, i tak są pokazane w sekcji „Pozostałe dane”, więc nic nie ginie.</p>
+      </details>
+      <details>
+        <summary>Czy wydruk z tego narzędzia jest oficjalną wizualizacją faktury?</summary>
+        <p>Nie. To podgląd danych z pliku XML. Wiążąca jest faktura zapisana w KSeF. Wizualizacja przekazywana nabywcom spoza KSeF powinna zawierać kod QR weryfikacji – tego podgląd na razie nie generuje.</p>
+      </details>
+      <details>
+        <summary>Gdzie jest numer KSeF faktury?</summary>
+        <p>Numer KSeF nadaje system po przyjęciu faktury, więc nie ma go w samym pliku XML. Jeśli nazwa pliku zawiera numer KSeF (tak nazywa pliki wiele programów), narzędzie pokaże go w nagłówku.</p>
+      </details>
+    </section>
+
+    <section id="prywatnosc" class="wrap content">
+      <h2>Prywatność</h2>
+      <p>Faktury są przetwarzane wyłącznie lokalnie, w pamięci przeglądarki, i znikają po zamknięciu karty. Nie zapisujemy ich ani nie przesyłamy.</p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>Narzędzie niezależne – niepowiązane z Ministerstwem Finansów ani Krajową Administracją Skarbową. Podgląd ma charakter informacyjny.</p>
+    </div>
+  </footer>
+
+  <script src="js/invoice.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

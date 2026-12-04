@@ -1,0 +1,42 @@
+# Podgląd faktury KSeF – invoice visualizer
+
+A free, browser-only viewer for Polish KSeF structured invoices (FA(3) and FA(2) XML).
+Drop an XML file and get a readable invoice that can be printed or saved as PDF.
+The file never leaves the user's device.
+
+## Features
+- FA(3) / FA(2) parsing, namespace-agnostic (works with and without prefixes)
+- Sellers, buyers, third parties, corrections (incl. "before correction" lines), line items,
+  VAT summary per rate, annotations, payment, footer/registries
+- Unknown elements are shown in a generic "Pozostałe dane" section, so no data is lost
+- Multiple files at once, print one / print all, raw XML view
+- KSeF number read from the file name, SHA-256 (Base64URL) of the file
+- XSS-safe rendering (text only, strict Content-Security-Policy)
+
+## Project structure
+```
+index.html          page + SEO content (Polish)
+css/styles.css      styles incl. print layout
+js/invoice.js       parser + renderer (KsefInvoice module)
+js/app.js           UI: file loading, drag & drop, printing
+przyklady/          fictional sample invoices for testing
+```
+
+## Run locally
+No build step. Serve the folder with any static server, e.g.:
+
+```
+python -m http.server 5500 --bind 127.0.0.1
+```
+
+Then open http://localhost:5500.
+
+## Deploy
+Upload the folder to any static host (Cloudflare Pages, Netlify, GitHub Pages).
+When adding AdSense, relax the Content-Security-Policy in `index.html` accordingly.
+
+## Roadmap
+- KSeF verification QR code (KOD I) on the printout
+- Batch XML → PDF, export to Excel/CSV
+- English version of the page
+- Other e-invoice formats (Factur-X, Peppol UBL, XRechnung)
