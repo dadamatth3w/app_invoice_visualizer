@@ -2,7 +2,8 @@
 'use strict';
 
 (() => {
-  const { parse, render, ksefNumberFromName, h } = KsefInvoice;
+  const { parse, render, extract, ksefNumberFromName, h } = KsefInvoice;
+  const loaded = new WeakMap(); // card element -> { parsed, meta } for exports
   const MAX_SIZE = 10 * 1024 * 1024; // 10 MB – generous for an invoice XML
 
   const dropzone = document.getElementById('dropzone');
@@ -19,9 +20,27 @@
     return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
 
+  function extractedInvoices() {
+    return Array.from(results.querySelectorAll('.card'))
+      .map((c) => loaded.get(c))
+      .filter(Boolean)
+      .map(({ parsed, meta }) => extract(parsed, meta));
+  }
+
+  function exportAs(kind) {
+    const data = extractedInvoices();
+    if (!data.length) return;
+    const stamp = new Date().toISOString().slice(0, 10);
+    if (kind === 'xlsx') InvoiceExport.download(InvoiceExport.xlsxBlob(data), `faktury-ksef-${stamp}.xlsx`);
+    if (kind === 'csv') InvoiceExport.download(InvoiceExport.csvInvoicesBlob(data), `faktury-ksef-${stamp}.csv`);
+    if (kind === 'csv-lines') InvoiceExport.download(InvoiceExport.csvLinesBlob(data), `pozycje-ksef-${stamp}.csv`);
+  }
+
   function updateToolbar() {
     const n = results.querySelectorAll('.card').length;
     toolbar.hidden = n === 0;
+    const valid = results.querySelectorAll('.card:not(.error)').length;
+    toolbar.querySelectorAll('[data-export]').forEach((b) => (b.disabled = valid === 0));
     counter.textContent = n === 1 ? '1 plik' : `${n} ${n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'pliki' : 'plików'}`;
   }
 
@@ -48,7 +67,8 @@
         h('p', null, parsed.error)
       );
     } else {
-      const invoice = render(parsed, { fileName, sha256, ksefNumber: ksefNumberFromName(fileName) });
+      const meta = { fileName, sha256, ksefNumber: ksefNumberFromName(fileName) };
+      const invoice = render(parsed, meta);
       const raw = h('pre', { class: 'raw-xml', hidden: true }, xmlText);
       const toggle = h('button', { type: 'button', class: 'btn ghost', 'aria-expanded': 'false' }, 'Pokaż XML');
       toggle.addEventListener('click', () => {
@@ -65,6 +85,7 @@
         raw
       );
       printBtn.addEventListener('click', () => printCard(card));
+      loaded.set(card, { parsed, meta });
     }
     results.append(card);
     updateToolbar();
@@ -138,6 +159,9 @@
     b.addEventListener('click', () => loadSample(b.getAttribute('data-sample')))
   );
   document.getElementById('print-all').addEventListener('click', () => window.print());
+  toolbar.querySelectorAll('[data-export]').forEach((b) =>
+    b.addEventListener('click', () => exportAs(b.getAttribute('data-export')))
+  );
   document.getElementById('clear-all').addEventListener('click', () => {
     results.replaceChildren();
     updateToolbar();

@@ -45,7 +45,10 @@
       <div id="results-toolbar" class="results-toolbar" hidden>
         <span id="results-count"></span>
         <span class="spacer"></span>
-        <button type="button" id="print-all" class="btn">Drukuj wszystkie</button>
+        <button type="button" class="btn" data-export="xlsx" title="Arkusze: Faktury i Pozycje">Excel (.xlsx)</button>
+        <button type="button" class="btn ghost" data-export="csv" title="Jeden wiersz na fakturę">CSV – faktury</button>
+        <button type="button" class="btn ghost" data-export="csv-lines" title="Jeden wiersz na pozycję faktury">CSV – pozycje</button>
+        <button type="button" id="print-all" class="btn ghost" title="W oknie drukowania wybierz „Zapisz jako PDF”">Drukuj / PDF wszystkie</button>
         <button type="button" id="clear-all" class="btn ghost">Wyczyść</button>
       </div>
       <div id="results" class="results" aria-live="polite"></div>
@@ -60,6 +63,7 @@
         <li><strong>Pobierz plik XML</strong> faktury z KSeF (np. z Aplikacji Podatnika KSeF, z programu księgowego albo z załącznika e-maila).</li>
         <li><strong>Upuść plik</strong> w polu powyżej. Narzędzie odczyta dane sprzedawcy, nabywcy, pozycje, stawki VAT, adnotacje i płatność.</li>
         <li><strong>Wydrukuj lub zapisz PDF</strong> przyciskiem „Drukuj / zapisz PDF” (w oknie drukowania wybierz „Zapisz jako PDF”).</li>
+        <li><strong>Wyeksportuj wiele faktur naraz</strong> do Excela (arkusze „Faktury” i „Pozycje”) albo do CSV – przydatne przy księgowaniu i uzgadnianiu.</li>
       </ol>
     </section>
 
@@ -90,6 +94,10 @@
         <p>Pod kodem umieszcza się numer KSeF faktury. Jeśli nie ma go w nazwie pliku, wpisz go w polu „Numer KSeF” obok kodu. Bez numeru specyfikacja przewiduje napis „OFFLINE”. Kodu II („CERTYFIKAT”) dla faktur offline narzędzie nie generuje – wymaga on certyfikatu KSeF wystawcy.</p>
       </details>
       <details>
+        <summary>Jak wyeksportować faktury KSeF do Excela?</summary>
+        <p>Wczytaj kilka plików XML naraz i kliknij „Excel (.xlsx)”. Dostaniesz arkusz „Faktury” (jeden wiersz na fakturę: numer, daty, NIP-y, netto, VAT, brutto, termin płatności, rachunek, link weryfikacyjny) i arkusz „Pozycje” (wszystkie pozycje wszystkich faktur). Pliki CSV używają średnika i przecinka dziesiętnego, więc otwierają się poprawnie w polskim Excelu.</p>
+      </details>
+      <details>
         <summary>Gdzie jest numer KSeF faktury?</summary>
         <p>Numer KSeF nadaje system po przyjęciu faktury, więc nie ma go w samym pliku XML. Jeśli nazwa pliku zawiera numer KSeF (tak nazywa pliki wiele programów), narzędzie pokaże go w nagłówku.</p>
       </details>
@@ -109,6 +117,7 @@
 
   <script src="js/qr.js"></script>
   <script src="js/invoice.js"></script>
+  <script src="js/export.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

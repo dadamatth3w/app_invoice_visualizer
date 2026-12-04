@@ -481,6 +481,7 @@ const KsefInvoice = (() => {
       const valid = KSEF_NUMBER_RE.test(ksef);
       warn.hidden = !ksef || valid;
       label.textContent = valid ? ksef : 'OFFLINE';
+      meta.ksefNumber = valid ? ksef : ''; // shared with exports
       link.setAttribute('href', url);
       codeHolder.replaceChildren(QrCode.toSvgElement(QrCode.encodeText(url, 'M'), { border: 4, title: url }));
     }
@@ -631,11 +632,90 @@ const KsefInvoice = (() => {
     );
   }
 
+  /**
+   * Flat data for exports. Amounts are Numbers (or null when absent), dates are 'YYYY-MM-DD' strings.
+   * Returns { invoice: {...}, lines: [{...}] }
+   */
+  function extract(parsed, meta = {}) {
+    const root = parsed.root;
+    const fa = kid(root, 'Fa');
+    const n = (v) => (v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
+    const sumFields = (re) => {
+      const vals = kids(fa).filter((c) => re.test(c.localName)).map((c) => Number(c.textContent.trim())).filter(Number.isFinite);
+      return vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) * 100) / 100 : null;
+    };
+    const buyerIds = kid(kid(root, 'Podmiot2'), 'DaneIdentyfikacyjne');
+    const buyerId =
+      txt(buyerIds, 'NIP') ||
+      (txt(buyerIds, 'NrVatUE') ? `${txt(buyerIds, 'KodUE')}${txt(buyerIds, 'NrVatUE')}` : '') ||
+      (txt(buyerIds, 'NrID') ? `${txt(buyerIds, 'KodKraju')} ${txt(buyerIds, 'NrID')}`.trim() : '');
+    const p = kid(fa, 'Platnosc');
+    const okres = kid(fa, 'OkresFa');
+    const currency = txt(fa, 'KodWaluty') || 'PLN';
+    const fileName = meta.fileName || '';
+    const number = txt(fa, 'P_2');
+    const sellerNip = txt(root, 'Podmiot1/DaneIdentyfikacyjne/NIP');
+
+    const invoice = {
+      fileName,
+      ksefNumber: meta.ksefNumber || '',
+      kind: txt(fa, 'RodzajFaktury'),
+      kindLabel: INVOICE_KIND[txt(fa, 'RodzajFaktury')] || txt(fa, 'RodzajFaktury'),
+      number,
+      issueDate: txt(fa, 'P_1'),
+      saleDate: txt(fa, 'P_6') || txt(okres, 'P_6_Do'),
+      sellerNip,
+      sellerName: txt(root, 'Podmiot1/DaneIdentyfikacyjne/Nazwa'),
+      buyerId,
+      buyerName: txt(buyerIds, 'Nazwa'),
+      currency,
+      net: sumFields(/^P_13_/),
+      vat: sumFields(/^P_14_\d+(_\d+)?$/),
+      gross: n(txt(fa, 'P_15')),
+      vatPln: sumFields(/^P_14_\d+W$/),
+      exchangeRate: n(txt(fa, 'KursWalutyZ')),
+      dueDate: txt(p, 'TerminPlatnosci/Termin'),
+      paymentForm: is1(p, 'PlatnoscInna') ? txt(p, 'OpisPlatnosci') : PAYMENT_FORM[txt(p, 'FormaPlatnosci')] || txt(p, 'FormaPlatnosci'),
+      paid: is1(p, 'Zaplacono') ? 'tak' : 'nie',
+      paymentDate: txt(p, 'DataZaplaty'),
+      bankAccount: txt(p, 'RachunekBankowy/NrRB'),
+      splitPayment: is1(fa, 'Adnotacje/P_18A') ? 'tak' : 'nie',
+      correctedNumber: kids(fa, 'DaneFaKorygowanej').map((d) => txt(d, 'NrFaKorygowanej')).join(', '),
+      correctionReason: txt(fa, 'PrzyczynaKorekty'),
+      sha256: meta.sha256 || '',
+      verificationUrl: verificationUrl(sellerNip, txt(fa, 'P_1'), meta.sha256 || ''),
+    };
+
+    const lines = kids(fa, 'FaWiersz').map((r, i) => ({
+      fileName,
+      number,
+      lp: n(txt(r, 'NrWierszaFa')) ?? i + 1,
+      name: txt(r, 'P_7'),
+      index: txt(r, 'Indeks'),
+      gtin: txt(r, 'GTIN'),
+      pkwiu: txt(r, 'PKWiU'),
+      cn: txt(r, 'CN'),
+      gtu: txt(r, 'GTU'),
+      quantity: n(txt(r, 'P_8B')),
+      unit: txt(r, 'P_8A'),
+      unitNet: n(txt(r, 'P_9A')),
+      unitGross: n(txt(r, 'P_9B')),
+      discount: n(txt(r, 'P_10')),
+      rate: txt(r, 'P_12_XII') ? `${txt(r, 'P_12_XII')}% (OSS)` : rate(txt(r, 'P_12')),
+      netValue: n(txt(r, 'P_11')),
+      grossValue: n(txt(r, 'P_11A')),
+      currency,
+      beforeCorrection: is1(r, 'StanPrzed') ? 'tak' : '',
+    }));
+
+    return { invoice, lines };
+  }
+
   /** Try to find a KSeF number in a file name, e.g. 1234567890-20260101-0A1B2C3D4E5F-7A.xml */
   function ksefNumberFromName(name) {
     const m = /(\d{10}-\d{8}-[0-9A-F]{12}-[0-9A-F]{2})/i.exec(name || '');
     return m ? m[1].toUpperCase() : '';
   }
 
-  return { parse, render, ksefNumberFromName, verificationUrl, h };
+  return { parse, render, extract, ksefNumberFromName, verificationUrl, h };
 })();

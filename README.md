@@ -11,13 +11,18 @@ The file never leaves the user's device.
 - Unknown elements are shown in a generic "Pozostałe dane" section, so no data is lost
 - Multiple files at once, print one / print all, raw XML view
 - KSeF number read from the file name, SHA-256 (Base64URL) of the file
+- KSeF verification QR code (KOD I) with the KSeF number or "OFFLINE" under it
+- Batch export: Excel .xlsx (sheets "Faktury" and "Pozycje") and CSV (';' + decimal comma, UTF-8 BOM),
+  built in the browser without libraries; formula-like text is neutralised
 - XSS-safe rendering (text only, strict Content-Security-Policy)
 
 ## Project structure
 ```
 index.html          page + SEO content (Polish)
 css/styles.css      styles incl. print layout
-js/invoice.js       parser + renderer (KsefInvoice module)
+js/invoice.js       parser + renderer + data extraction (KsefInvoice module)
+js/qr.js            QR code encoder (KOD I)
+js/export.js        XLSX / CSV writers (InvoiceExport module)
 js/app.js           UI: file loading, drag & drop, printing
 przyklady/          fictional sample invoices for testing
 ```
@@ -36,7 +41,5 @@ Upload the folder to any static host (Cloudflare Pages, Netlify, GitHub Pages).
 When adding AdSense, relax the Content-Security-Policy in `index.html` accordingly.
 
 ## Roadmap
-- KSeF verification QR code (KOD I) on the printout
-- Batch XML → PDF, export to Excel/CSV
 - English version of the page
 - Other e-invoice formats (Factur-X, Peppol UBL, XRechnung)
