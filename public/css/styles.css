@@ -146,6 +146,9 @@ table.vat tbody th { font-weight: 400; }
 details { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
 summary { cursor: pointer; font-weight: 600; }
 details p { margin: 8px 0 2px; color: #333a43; }
+.logo-link { color: inherit; text-decoration: none; }
+.legal h2 { font-size: 1.1rem; margin-top: 24px; }
+.site-foot a { color: var(--muted); }
 .site-foot { margin-top: 40px; padding: 20px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
 
 @media (max-width: 600px) {

@@ -21,30 +21,38 @@ The file never leaves the user's device.
 
 ## Project structure
 ```
-index.html          page + SEO content (Polish)
-en/index.html       English page
-css/styles.css      styles incl. print layout
-js/i18n.js          translations (Polish keys -> English), I18n.t / I18n.ui
-js/invoice.js       parser + renderer + data extraction (KsefInvoice module)
-js/qr.js            QR code encoder (KOD I)
-js/export.js        XLSX / CSV writers (InvoiceExport module)
-js/app.js           UI: file loading, drag & drop, printing
-przyklady/          fictional sample invoices for testing
+public/                     everything that is deployed (Cloudflare Pages output directory)
+  index.html                Polish page + SEO content
+  en/index.html             English page
+  polityka-prywatnosci/     privacy policy (PL)    en/privacy/   privacy policy (EN)
+  404.html, favicon.svg, robots.txt, sitemap.xml
+  _headers                  Cloudflare security + cache headers (keep CSP in sync with the <meta> tags)
+  css/styles.css            styles incl. print layout
+  js/i18n.js                translations (Polish keys -> English), I18n.t / I18n.ui
+  js/invoice.js             parser + renderer + data extraction (KsefInvoice module)
+  js/qr.js                  QR code encoder (KOD I)
+  js/export.js              XLSX / CSV writers (InvoiceExport module)
+  js/app.js                 UI: file loading, drag & drop, printing, exports, language switch
+  przyklady/                fictional sample invoices
+scripts/set-site-url.py     change the public address everywhere (canonical, hreflang, sitemap, robots)
 ```
 
 ## Run locally
-No build step. Serve the folder with any static server, e.g.:
+No build step:
 
 ```
-python -m http.server 5500 --bind 127.0.0.1
+python -m http.server 5500 --bind 127.0.0.1 --directory public
 ```
 
 Then open http://localhost:5500.
 
-## Deploy
-Upload the folder to any static host (Cloudflare Pages, Netlify, GitHub Pages).
-When adding AdSense, relax the Content-Security-Policy in both `index.html` files accordingly.
-Make the `hreflang` links absolute once the domain is known.
+## Deploy (Cloudflare Pages)
+Connected to this GitHub repo; every push to `main` is deployed automatically.
+- Framework preset: None · Build command: (empty) · Build output directory: `public`
+- Current address: https://podglad-ksef.pages.dev (if Cloudflare assigns a different one, or when a
+  custom domain is added, run `python scripts/set-site-url.py https://new-address` and push)
+- Before adding AdSense: fill in the privacy policies (placeholders in brackets), add a consent banner
+  (TCF-compliant CMP) and allow Google's ad domains in the CSP (`_headers` and the `<meta>` tags).
 
 ## Roadmap
 - English version of the page

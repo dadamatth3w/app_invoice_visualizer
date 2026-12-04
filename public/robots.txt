@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /przyklady/
+
+Sitemap: https://podglad-ksef.pages.dev/sitemap.xml
