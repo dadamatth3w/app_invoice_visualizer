@@ -79,7 +79,15 @@
       </details>
       <details>
         <summary>Czy wydruk z tego narzędzia jest oficjalną wizualizacją faktury?</summary>
-        <p>Nie. To podgląd danych z pliku XML. Wiążąca jest faktura zapisana w KSeF. Wizualizacja przekazywana nabywcom spoza KSeF powinna zawierać kod QR weryfikacji – tego podgląd na razie nie generuje.</p>
+        <p>Nie. To podgląd danych z pliku XML. Wiążąca jest faktura zapisana w KSeF. Podgląd dodaje jednak kod QR weryfikacji faktury (KOD I) zgodny ze specyfikacją Ministerstwa Finansów, a pod nim numer KSeF.</p>
+      </details>
+      <details>
+        <summary>Jak działa kod QR weryfikacji faktury (KOD I)?</summary>
+        <p>Kod zawiera link do KSeF zbudowany z NIP sprzedawcy, daty wystawienia (pole P_1) i skrótu SHA-256 pliku XML. Po zeskanowaniu nabywca może sprawdzić, czy faktura jest w KSeF. Skrót zmienia się przy każdej zmianie pliku, więc kod jest poprawny tylko dla dokładnie tego pliku, który trafił do KSeF – nie edytuj go przed wczytaniem.</p>
+      </details>
+      <details>
+        <summary>Dlaczego pod kodem QR jest napis „OFFLINE”?</summary>
+        <p>Pod kodem umieszcza się numer KSeF faktury. Jeśli nie ma go w nazwie pliku, wpisz go w polu „Numer KSeF” obok kodu. Bez numeru specyfikacja przewiduje napis „OFFLINE”. Kodu II („CERTYFIKAT”) dla faktur offline narzędzie nie generuje – wymaga on certyfikatu KSeF wystawcy.</p>
       </details>
       <details>
         <summary>Gdzie jest numer KSeF faktury?</summary>
@@ -99,6 +107,7 @@
     </div>
   </footer>
 
+  <script src="js/qr.js"></script>
   <script src="js/invoice.js"></script>
   <script src="js/app.js"></script>
 </body>

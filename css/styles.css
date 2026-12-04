@@ -121,6 +121,18 @@ table.vat tbody th { font-weight: 400; }
 .notice { background: #fff1db; color: var(--warn); padding: 8px 12px; border-radius: 6px; }
 .inv-tech { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.85rem; }
 
+/* ---------- KSeF QR code ---------- */
+.qr-box { display: flex; gap: 14px; align-items: flex-start; }
+.qr-figure { margin: 0; width: 150px; text-align: center; }
+.qr-code svg { display: block; width: 150px; height: 150px; }
+.qr-label { display: block; font-size: 0.62rem; line-height: 1.25; margin-top: 2px; word-break: break-all; }
+.qr-controls { display: flex; flex-direction: column; gap: 6px; width: 230px; font-size: 0.85rem; }
+.qr-controls label { display: flex; flex-direction: column; gap: 2px; color: var(--muted); }
+.qr-input, .qr-env { font: inherit; font-size: 0.8rem; padding: 4px 6px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); background: #fff; }
+.qr-link { color: var(--accent-ink); font-weight: 600; }
+.qr-warn { color: var(--warn); margin: 0; }
+.qr-controls p { margin: 0; }
+
 /* ---------- Content ---------- */
 .ad-slot:empty { display: none; }
 .content { padding-top: 24px; padding-bottom: 8px; max-width: 760px; }
@@ -142,7 +154,8 @@ details p { margin: 8px 0 2px; color: #333a43; }
 @media print {
   :root { background: #fff; }
   body > *:not(main), main > *:not(#tool), #tool > *:not(#results),
-  .card-bar, .raw-xml, .card.error { display: none !important; }
+  .card-bar, .raw-xml, .card.error, .no-print { display: none !important; }
+  .qr-figure, .qr-code svg { width: 34mm; height: auto; }
   .wrap { max-width: none; padding: 0; }
   .card { border: 0; break-after: page; }
   .card:last-child { break-after: auto; }

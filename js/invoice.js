@@ -434,6 +434,82 @@ const KsefInvoice = (() => {
     );
   }
 
+  // ---------- KSeF verification QR code (KOD I) ----------
+  // Spec: https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/kody-weryfikujace-qr/
+  // URL: {host}/invoice/{seller NIP}/{P_1 as DD-MM-RRRR}/{SHA-256 of the XML file, Base64URL}
+  const QR_HOSTS = {
+    prod: 'https://qr.ksef.mf.gov.pl',
+    demo: 'https://qr-demo.ksef.mf.gov.pl',
+    test: 'https://qr-test.ksef.mf.gov.pl',
+  };
+  const KSEF_NUMBER_RE = /^\d{10}-\d{8}-[0-9A-F]{12}-[0-9A-F]{2}$/i;
+
+  function verificationUrl(sellerNip, issueDate, sha256, env = 'prod') {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(issueDate || '');
+    if (!sellerNip || !m || !sha256) return '';
+    return `${QR_HOSTS[env] || QR_HOSTS.prod}/invoice/${sellerNip}/${m[3]}-${m[2]}-${m[1]}/${sha256}`;
+  }
+
+  function qrBox(root, fa, meta) {
+    const nip = txt(root, 'Podmiot1/DaneIdentyfikacyjne/NIP');
+    const p1 = txt(fa, 'P_1');
+    if (!nip || !p1) return null;
+    if (!meta.sha256 || typeof QrCode === 'undefined') {
+      return h('div', { class: 'qr-box' }, h('p', { class: 'muted small' }, 'Kod QR KSeF niedostępny – przeglądarka nie udostępnia funkcji SHA-256 (wymagane HTTPS).'));
+    }
+
+    const state = { env: 'prod', ksef: meta.ksefNumber || '' };
+    const codeHolder = h('div', { class: 'qr-code' });
+    const label = h('figcaption', { class: 'qr-label mono' });
+    const link = h('a', { class: 'qr-link', target: '_blank', rel: 'noopener noreferrer' }, 'Sprawdź fakturę w KSeF ↗');
+    const warn = h('p', { class: 'qr-warn small', hidden: true }, 'Nieprawidłowy format numeru KSeF – pod kodem pokazano „OFFLINE”.');
+    const ksefInput = h('input', {
+      type: 'text', class: 'qr-input mono', value: state.ksef, spellcheck: 'false', autocomplete: 'off',
+      placeholder: '1234567890-20260101-XXXXXXXXXXXX-XX', 'aria-label': 'Numer KSeF faktury',
+    });
+    const envSelect = h(
+      'select',
+      { class: 'qr-env', 'aria-label': 'Środowisko KSeF' },
+      h('option', { value: 'prod' }, 'Produkcyjne'),
+      h('option', { value: 'demo' }, 'Demo'),
+      h('option', { value: 'test' }, 'Testowe')
+    );
+
+    function update() {
+      const url = verificationUrl(nip, p1, meta.sha256, state.env);
+      const ksef = state.ksef.trim().toUpperCase();
+      const valid = KSEF_NUMBER_RE.test(ksef);
+      warn.hidden = !ksef || valid;
+      label.textContent = valid ? ksef : 'OFFLINE';
+      link.setAttribute('href', url);
+      codeHolder.replaceChildren(QrCode.toSvgElement(QrCode.encodeText(url, 'M'), { border: 4, title: url }));
+    }
+    ksefInput.addEventListener('input', () => {
+      state.ksef = ksefInput.value;
+      update();
+    });
+    envSelect.addEventListener('change', () => {
+      state.env = envSelect.value;
+      update();
+    });
+    update();
+
+    return h(
+      'div',
+      { class: 'qr-box' },
+      h('figure', { class: 'qr-figure' }, codeHolder, label),
+      h(
+        'div',
+        { class: 'qr-controls no-print' },
+        h('label', null, h('span', null, 'Numer KSeF'), ksefInput),
+        warn,
+        h('label', null, h('span', null, 'Środowisko'), envSelect),
+        link,
+        h('p', { class: 'muted small' }, 'Kod I (weryfikacja faktury) zgodny ze specyfikacją MF. Jest poprawny tylko dla dokładnie tego pliku XML, który trafił do KSeF.')
+      )
+    );
+  }
+
   const HANDLED_FA = new Set([
     'KodWaluty', 'P_1', 'P_1M', 'P_2', 'WZ', 'P_6', 'OkresFa', 'P_15', 'KursWalutyZ', 'Adnotacje', 'RodzajFaktury',
     'PrzyczynaKorekty', 'TypKorekty', 'DaneFaKorygowanej', 'OkresFaKorygowanej', 'NrFaKorygowany', 'FaWiersz',
@@ -500,7 +576,8 @@ const KsefInvoice = (() => {
           ['Waluta', currency],
           ['Kurs waluty', txt(fa, 'KursWalutyZ')],
           ['Nr WZ', kids(fa, 'WZ').map((w) => w.textContent.trim()).join(', ')],
-        ])
+        ]),
+        qrBox(root, fa, meta)
       ),
       versionNote,
       h(
@@ -560,5 +637,5 @@ const KsefInvoice = (() => {
     return m ? m[1].toUpperCase() : '';
   }
 
-  return { parse, render, ksefNumberFromName, h };
+  return { parse, render, ksefNumberFromName, verificationUrl, h };
 })();
