@@ -1,16 +1,19 @@
-/* UI: file loading (picker, drag & drop, samples), rendering cards, printing. */
+/* UI: file loading (picker, drag & drop, samples), rendering cards, printing, exports, invoice language. */
 'use strict';
 
 (() => {
   const { parse, render, extract, ksefNumberFromName, h } = KsefInvoice;
-  const loaded = new WeakMap(); // card element -> { parsed, meta } for exports
+  const { ui } = I18n;
+  const loaded = new WeakMap(); // card element -> { parsed, meta } for exports and re-rendering
   const MAX_SIZE = 10 * 1024 * 1024; // 10 MB – generous for an invoice XML
+  const LANG_KEY = `ksef-viewer.invoice-lang.${I18n.pageLang}`; // remembered per page language
 
   const dropzone = document.getElementById('dropzone');
   const input = document.getElementById('file-input');
   const results = document.getElementById('results');
   const toolbar = document.getElementById('results-toolbar');
   const counter = document.getElementById('results-count');
+  const langSelect = document.getElementById('invoice-lang');
 
   async function sha256Base64Url(buffer) {
     if (!window.crypto || !crypto.subtle) return '';
@@ -31,9 +34,17 @@
     const data = extractedInvoices();
     if (!data.length) return;
     const stamp = new Date().toISOString().slice(0, 10);
-    if (kind === 'xlsx') InvoiceExport.download(InvoiceExport.xlsxBlob(data), `faktury-ksef-${stamp}.xlsx`);
-    if (kind === 'csv') InvoiceExport.download(InvoiceExport.csvInvoicesBlob(data), `faktury-ksef-${stamp}.csv`);
-    if (kind === 'csv-lines') InvoiceExport.download(InvoiceExport.csvLinesBlob(data), `pozycje-ksef-${stamp}.csv`);
+    const pl = I18n.mode === 'pl';
+    const base = pl ? 'faktury-ksef' : 'ksef-invoices';
+    if (kind === 'xlsx') InvoiceExport.download(InvoiceExport.xlsxBlob(data), `${base}-${stamp}.xlsx`);
+    if (kind === 'csv') InvoiceExport.download(InvoiceExport.csvInvoicesBlob(data), `${base}-${stamp}.csv`);
+    if (kind === 'csv-lines') InvoiceExport.download(InvoiceExport.csvLinesBlob(data), `${pl ? 'pozycje-ksef' : 'ksef-invoice-items'}-${stamp}.csv`);
+  }
+
+  function filesLabel(n) {
+    if (I18n.pageLang === 'en') return n === 1 ? '1 file' : `${n} files`;
+    if (n === 1) return '1 plik';
+    return `${n} ${n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'pliki' : 'plików'}`;
   }
 
   function updateToolbar() {
@@ -41,7 +52,7 @@
     toolbar.hidden = n === 0;
     const valid = results.querySelectorAll('.card:not(.error)').length;
     toolbar.querySelectorAll('[data-export]').forEach((b) => (b.disabled = valid === 0));
-    counter.textContent = n === 1 ? '1 plik' : `${n} ${n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'pliki' : 'plików'}`;
+    counter.textContent = filesLabel(n);
   }
 
   function printCard(card) {
@@ -70,13 +81,13 @@
       const meta = { fileName, sha256, ksefNumber: ksefNumberFromName(fileName) };
       const invoice = render(parsed, meta);
       const raw = h('pre', { class: 'raw-xml', hidden: true }, xmlText);
-      const toggle = h('button', { type: 'button', class: 'btn ghost', 'aria-expanded': 'false' }, 'Pokaż XML');
+      const toggle = h('button', { type: 'button', class: 'btn ghost', 'aria-expanded': 'false' }, ui('Pokaż XML'));
       toggle.addEventListener('click', () => {
         raw.hidden = !raw.hidden;
         toggle.setAttribute('aria-expanded', String(!raw.hidden));
-        toggle.textContent = raw.hidden ? 'Pokaż XML' : 'Ukryj XML';
+        toggle.textContent = raw.hidden ? ui('Pokaż XML') : ui('Ukryj XML');
       });
-      const printBtn = h('button', { type: 'button', class: 'btn' }, 'Drukuj / zapisz PDF');
+      const printBtn = h('button', { type: 'button', class: 'btn' }, ui('Drukuj / zapisz PDF'));
       card = h(
         'div',
         { class: 'card' },
@@ -93,12 +104,21 @@
   }
 
   function closeButton() {
-    const b = h('button', { type: 'button', class: 'btn ghost icon', 'aria-label': 'Zamknij podgląd' }, '×');
+    const b = h('button', { type: 'button', class: 'btn ghost icon', 'aria-label': ui('Zamknij podgląd') }, '×');
     b.addEventListener('click', () => {
       b.closest('.card').remove();
       updateToolbar();
     });
     return b;
+  }
+
+  /** Re-render every invoice in the current language, keeping typed KSeF numbers and QR settings (in meta). */
+  function rerenderAll() {
+    results.querySelectorAll('.card').forEach((card) => {
+      const entry = loaded.get(card);
+      const old = card.querySelector('.invoice');
+      if (entry && old) old.replaceWith(render(entry.parsed, entry.meta));
+    });
   }
 
   async function handleFiles(fileList) {
@@ -107,7 +127,7 @@
     for (const file of files) {
       if (file.size > MAX_SIZE) {
         const c = addCard(file.name, '', '');
-        c.querySelector('p').textContent = 'Plik jest za duży (limit 10 MB).';
+        c.querySelector('p').textContent = ui('Plik jest za duży (limit 10 MB).');
         first = first || c;
         continue;
       }
@@ -128,11 +148,35 @@
       const card = addCard(name, new TextDecoder('utf-8').decode(buffer), await sha256Base64Url(buffer));
       card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch {
-      alert('Nie udało się wczytać przykładowej faktury.');
+      alert(ui('Nie udało się wczytać przykładowej faktury.'));
     }
   }
 
+  // ---------- Invoice language (Polski / English / bilingual) ----------
+  function initLanguage() {
+    let saved = null;
+    try {
+      saved = localStorage.getItem(LANG_KEY);
+    } catch {
+      /* storage blocked – use the page default */
+    }
+    I18n.mode = saved || I18n.pageLang;
+    if (!langSelect) return;
+    langSelect.value = I18n.mode;
+    langSelect.addEventListener('change', () => {
+      I18n.mode = langSelect.value;
+      try {
+        localStorage.setItem(LANG_KEY, I18n.mode);
+      } catch {
+        /* ignore */
+      }
+      rerenderAll();
+    });
+  }
+
   // ---------- Wiring ----------
+  initLanguage();
+
   input.addEventListener('change', () => {
     handleFiles(input.files);
     input.value = '';

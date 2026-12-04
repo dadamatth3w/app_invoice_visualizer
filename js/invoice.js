@@ -2,10 +2,13 @@
  * KSeF FA(2)/FA(3) invoice parser and renderer.
  * Everything runs in the browser; the file never leaves the user's device.
  * All XML content is inserted with textContent (never innerHTML) to stay XSS-safe.
+ * Labels go through I18n.t() (invoice content) or I18n.ui() (page chrome); keys are Polish.
  */
 'use strict';
 
 const KsefInvoice = (() => {
+  const { t, ui } = I18n;
+
   // ---------- XML helpers (namespace-agnostic, by localName) ----------
   const kids = (el, name) =>
     el ? Array.from(el.children).filter((c) => !name || c.localName === name) : [];
@@ -42,13 +45,15 @@ const KsefInvoice = (() => {
     return el;
   }
 
-  // ---------- Formatting ----------
-  const nf = (min, max) => new Intl.NumberFormat('pl-PL', { minimumFractionDigits: min, maximumFractionDigits: max });
-  const moneyFmt = nf(2, 6);
-  const qtyFmt = nf(0, 6);
+  // ---------- Formatting (locale follows the invoice language) ----------
+  const formatters = {};
+  const fmt = (min, max) => {
+    const key = `${I18n.locale}|${min}|${max}`;
+    return (formatters[key] ||= new Intl.NumberFormat(I18n.locale, { minimumFractionDigits: min, maximumFractionDigits: max }));
+  };
   const num = (v) => (v === '' || v === null ? NaN : Number(v));
-  const money = (v) => (v === '' ? '' : Number.isFinite(num(v)) ? moneyFmt.format(num(v)) : v);
-  const qty = (v) => (v === '' ? '' : Number.isFinite(num(v)) ? qtyFmt.format(num(v)) : v);
+  const money = (v) => (v === '' ? '' : Number.isFinite(num(v)) ? fmt(2, 6).format(num(v)) : v);
+  const qty = (v) => (v === '' ? '' : Number.isFinite(num(v)) ? fmt(0, 6).format(num(v)) : v);
   const date = (v) => {
     const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(v || '');
     if (!m) return v || '';
@@ -56,7 +61,7 @@ const KsefInvoice = (() => {
   };
   const account = (v) => (v || '').replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').trim();
 
-  // ---------- Dictionaries ----------
+  // ---------- Dictionaries (Polish keys, translated with t()) ----------
   const INVOICE_KIND = {
     VAT: 'Faktura VAT',
     KOR: 'Faktura korygująca',
@@ -96,7 +101,12 @@ const KsefInvoice = (() => {
     'np I': 'np.',
     'np II': 'np. (art. 100)',
   };
-  const rate = (v) => (RATE[v] || (/^\d+(\.\d+)?$/.test(v) ? `${v}%` : v));
+  const rate = (v) => (RATE[v] ? t(RATE[v]) : /^\d+(\.\d+)?$/.test(v) ? `${v}%` : v);
+  const kindLabel = (code) => (INVOICE_KIND[code] ? t(INVOICE_KIND[code]) : code);
+  const paymentFormLabel = (p) =>
+    is1(p, 'PlatnoscInna')
+      ? txt(p, 'OpisPlatnosci')
+      : PAYMENT_FORM[txt(p, 'FormaPlatnosci')] ? t(PAYMENT_FORM[txt(p, 'FormaPlatnosci')]) : txt(p, 'FormaPlatnosci');
 
   // [net field, VAT field, VAT-in-PLN field, label]
   const VAT_ROWS = [
@@ -142,6 +152,7 @@ const KsefInvoice = (() => {
     P_15ZK: 'Kwota przed korektą (zaliczka)', KursWalutyZK: 'Kurs waluty przed korektą',
     PodmiotUpowazniony: 'Podmiot upoważniony', RolaPU: 'Rola', EmailPU: 'E-mail', TelefonPU: 'Telefon',
   };
+  const label = (tag) => (LABELS[tag] ? t(LABELS[tag]) : tag);
 
   // ---------- Generic renderer for anything not handled explicitly ----------
   function generic(el) {
@@ -150,10 +161,7 @@ const KsefInvoice = (() => {
     return h(
       'dl',
       { class: 'kv generic' },
-      children.map((c) => [
-        h('dt', null, LABELS[c.localName] || c.localName),
-        h('dd', null, generic(c)),
-      ])
+      children.map((c) => [h('dt', null, label(c.localName)), h('dd', null, generic(c))])
     );
   }
 
@@ -168,11 +176,11 @@ const KsefInvoice = (() => {
   function partyIds(ids) {
     if (!ids) return [];
     const out = [];
-    if (txt(ids, 'NIP')) out.push(['NIP', txt(ids, 'NIP')]);
-    if (txt(ids, 'NrVatUE')) out.push(['Nr VAT UE', `${txt(ids, 'KodUE')}${txt(ids, 'NrVatUE')}`]);
-    if (txt(ids, 'NrID')) out.push(['Identyfikator podatkowy', `${txt(ids, 'KodKraju')} ${txt(ids, 'NrID')}`.trim()]);
-    if (is1(ids, 'BrakID')) out.push(['Identyfikator', 'brak']);
-    if (txt(ids, 'IDWew')) out.push(['Identyfikator wewnętrzny', txt(ids, 'IDWew')]);
+    if (txt(ids, 'NIP')) out.push([t('NIP'), txt(ids, 'NIP')]);
+    if (txt(ids, 'NrVatUE')) out.push([t('Nr VAT UE'), `${txt(ids, 'KodUE')}${txt(ids, 'NrVatUE')}`]);
+    if (txt(ids, 'NrID')) out.push([t('Identyfikator podatkowy'), `${txt(ids, 'KodKraju')} ${txt(ids, 'NrID')}`.trim()]);
+    if (is1(ids, 'BrakID')) out.push([t('Identyfikator'), t('brak')]);
+    if (txt(ids, 'IDWew')) out.push([t('Identyfikator wewnętrzny'), txt(ids, 'IDWew')]);
     return out;
   }
 
@@ -180,7 +188,7 @@ const KsefInvoice = (() => {
     if (!a) return '';
     const lines = [txt(a, 'AdresL1'), txt(a, 'AdresL2')].filter(Boolean);
     const cc = txt(a, 'KodKraju');
-    if (cc && cc !== 'PL') lines.push(cc);
+    if (cc && (cc !== 'PL' || I18n.mode !== 'pl')) lines.push(cc);
     if (txt(a, 'GLN')) lines.push(`GLN: ${txt(a, 'GLN')}`);
     return lines.length ? h('span', { class: 'multiline' }, lines.join('\n')) : '';
   }
@@ -192,13 +200,13 @@ const KsefInvoice = (() => {
       [txt(c, 'Email'), txt(c, 'Telefon')].filter(Boolean)
     );
     let roleLabel = '';
-    if (txt(el, 'Rola')) roleLabel = ROLE[txt(el, 'Rola')] || `Rola ${txt(el, 'Rola')}`;
-    if (is1(el, 'RolaInna')) roleLabel = txt(el, 'OpisRoli') || 'Inna rola';
-    if (txt(el, 'RolaPU')) roleLabel = `Rola ${txt(el, 'RolaPU')}`;
+    if (txt(el, 'Rola')) roleLabel = ROLE[txt(el, 'Rola')] ? t(ROLE[txt(el, 'Rola')]) : `${t('Rola')} ${txt(el, 'Rola')}`;
+    if (is1(el, 'RolaInna')) roleLabel = txt(el, 'OpisRoli') || t('Inna rola');
+    if (txt(el, 'RolaPU')) roleLabel = `${t('Rola')} ${txt(el, 'RolaPU')}`;
 
     const flags = [];
-    if (is1(el, 'JST')) flags.push('Jednostka podrzędna JST');
-    if (is1(el, 'GV')) flags.push('Członek grupy VAT');
+    if (is1(el, 'JST')) flags.push(t('Jednostka podrzędna JST'));
+    if (is1(el, 'GV')) flags.push(t('Członek grupy VAT'));
 
     return h(
       'div',
@@ -207,16 +215,16 @@ const KsefInvoice = (() => {
       h('p', { class: 'party-name' }, txt(ids, 'Nazwa') || '—'),
       kv([
         ...partyIds(ids),
-        ['Prefiks VAT', txt(el, 'PrefiksPodatnika')],
-        ['EORI', txt(el, 'NrEORI')],
-        ['Adres', address(kid(el, 'Adres'))],
-        ['Adres korespondencyjny', address(kid(el, 'AdresKoresp'))],
-        ['Kontakt', contacts.join(', ')],
-        ['Nr klienta', txt(el, 'NrKlienta')],
-        ['ID nabywcy', txt(el, 'IDNabywcy')],
-        ['Rola', roleLabel],
-        ['Udział', txt(el, 'Udzial') ? `${txt(el, 'Udzial')}%` : ''],
-        ['Uwagi', flags.join(', ')],
+        [t('Prefiks VAT'), txt(el, 'PrefiksPodatnika')],
+        [t('EORI'), txt(el, 'NrEORI')],
+        [t('Adres'), address(kid(el, 'Adres'))],
+        [t('Adres korespondencyjny'), address(kid(el, 'AdresKoresp'))],
+        [t('Kontakt'), contacts.join(', ')],
+        [t('Nr klienta'), txt(el, 'NrKlienta')],
+        [t('ID nabywcy'), txt(el, 'IDNabywcy')],
+        [t('Rola'), roleLabel],
+        [t('Udział'), txt(el, 'Udzial') ? `${txt(el, 'Udzial')}%` : ''],
+        [t('Uwagi'), flags.join(', ')],
       ])
     );
   }
@@ -228,23 +236,23 @@ const KsefInvoice = (() => {
     const has = (n) => rows.some((r) => f(r, n) !== '');
     const netValueField = z ? 'P_11Netto' : 'P_11';
     const cols = [
-      { head: 'Lp.', cls: 'num', cell: (r, i) => txt(r, z ? 'NrWierszaZam' : 'NrWierszaFa') || i + 1 },
-      { head: 'Nazwa', cls: 'name', cell: (r) => lineName(r, z) },
-      has('P_8B') && { head: 'Ilość', cls: 'num', cell: (r) => qty(f(r, 'P_8B')) },
-      has('P_8A') && { head: 'J.m.', cell: (r) => f(r, 'P_8A') },
-      has('P_9A') && { head: 'Cena netto', cls: 'num', cell: (r) => money(f(r, 'P_9A')) },
-      has('P_9B') && { head: 'Cena brutto', cls: 'num', cell: (r) => money(f(r, 'P_9B')) },
-      has('P_10') && { head: 'Rabat', cls: 'num', cell: (r) => money(f(r, 'P_10')) },
+      { head: t('Lp.'), cls: 'num', cell: (r, i) => txt(r, z ? 'NrWierszaZam' : 'NrWierszaFa') || i + 1 },
+      { head: t('Nazwa towaru/usługi'), cls: 'name', cell: (r) => lineName(r, z) },
+      has('P_8B') && { head: t('Ilość'), cls: 'num', cell: (r) => qty(f(r, 'P_8B')) },
+      has('P_8A') && { head: t('J.m.'), cell: (r) => f(r, 'P_8A') },
+      has('P_9A') && { head: t('Cena netto'), cls: 'num', cell: (r) => money(f(r, 'P_9A')) },
+      has('P_9B') && { head: t('Cena brutto'), cls: 'num', cell: (r) => money(f(r, 'P_9B')) },
+      has('P_10') && { head: t('Rabat'), cls: 'num', cell: (r) => money(f(r, 'P_10')) },
       has('P_12') && {
-        head: 'VAT',
+        head: t('VAT'),
         cls: 'num',
         cell: (r) => (txt(r, 'P_12_XII') ? `${txt(r, 'P_12_XII')}% (OSS)` : rate(f(r, 'P_12'))),
       },
       rows.some((r) => txt(r, netValueField) !== '') && {
-        head: `Wartość netto`, cls: 'num', cell: (r) => money(txt(r, netValueField)),
+        head: t('Wartość netto'), cls: 'num', cell: (r) => money(txt(r, netValueField)),
       },
-      has('P_11Vat') && { head: 'Kwota VAT', cls: 'num', cell: (r) => money(f(r, 'P_11Vat')) },
-      has('P_11A') && { head: 'Wartość brutto', cls: 'num', cell: (r) => money(f(r, 'P_11A')) },
+      has('P_11Vat') && { head: t('Kwota VAT'), cls: 'num', cell: (r) => money(f(r, 'P_11Vat')) },
+      has('P_11A') && { head: t('Wartość brutto'), cls: 'num', cell: (r) => money(f(r, 'P_11A')) },
     ].filter(Boolean);
 
     return h(
@@ -253,7 +261,7 @@ const KsefInvoice = (() => {
       h(
         'table',
         { class: 'lines' },
-        h('caption', { class: 'sr-only' }, `Pozycje faktury (${currency})`),
+        h('caption', { class: 'sr-only' }, t('Pozycje faktury ({0})', currency)),
         h('thead', null, h('tr', null, cols.map((c) => h('th', { class: c.cls, scope: 'col' }, c.head)))),
         h(
           'tbody',
@@ -272,22 +280,22 @@ const KsefInvoice = (() => {
 
   function lineName(r, z) {
     const meta = [
-      ['Indeks', txt(r, 'Indeks' + z)],
+      [t('Indeks'), txt(r, 'Indeks' + z)],
       ['GTIN', txt(r, 'GTIN' + z)],
       ['PKWiU', txt(r, 'PKWiU' + z)],
       ['CN', txt(r, 'CN' + z)],
       ['PKOB', txt(r, 'PKOB' + z)],
       ['GTU', txt(r, 'GTU' + z)],
-      ['Procedura', txt(r, 'Procedura' + z)],
-      ['Data dostawy', date(txt(r, 'P_6A'))],
-      ['Kurs waluty', txt(r, 'KursWaluty')],
-      ['Akcyza', money(txt(r, 'KwotaAkcyzy' + z))],
+      [t('Procedura'), txt(r, 'Procedura' + z)],
+      [t('Data dostawy'), date(txt(r, 'P_6A'))],
+      [t('Kurs waluty'), txt(r, 'KursWaluty')],
+      [t('Akcyza'), money(txt(r, 'KwotaAkcyzy' + z))],
       ['UU_ID', txt(r, 'UU_ID' + z)],
     ].filter(([, v]) => v);
     return [
-      is1(r, 'StanPrzed' + z) ? h('span', { class: 'badge warn' }, 'stan przed korektą') : null,
+      is1(r, 'StanPrzed' + z) ? h('span', { class: 'badge warn' }, t('stan przed korektą')) : null,
       h('span', null, txt(r, 'P_7' + z) || '—'),
-      is1(r, 'P_12_Zal_15' + z) ? h('span', { class: 'badge' }, 'zał. 15') : null,
+      is1(r, 'P_12_Zal_15' + z) ? h('span', { class: 'badge' }, t('zał. 15')) : null,
       meta.length ? h('small', { class: 'line-meta' }, meta.map(([k, v]) => `${k}: ${v}`).join(' · ')) : null,
     ];
   }
@@ -295,13 +303,13 @@ const KsefInvoice = (() => {
   function vatSummary(fa, currency) {
     const rows = VAT_ROWS.filter(([net, vat]) => txt(fa, net) !== '' || (vat && txt(fa, vat) !== ''));
     const showPln = rows.some(([, , w]) => w && txt(fa, w) !== '');
-    const body = rows.map(([net, vat, w, label]) => {
+    const body = rows.map(([net, vat, w, rowLabel]) => {
       const n = num(txt(fa, net)) || 0;
       const v = vat ? num(txt(fa, vat)) || 0 : 0;
       return h(
         'tr',
         null,
-        h('th', { scope: 'row' }, label),
+        h('th', { scope: 'row' }, t(rowLabel)),
         h('td', { class: 'num' }, money(txt(fa, net) || '0')),
         h('td', { class: 'num' }, vat ? money(txt(fa, vat) || '0') : '—'),
         showPln ? h('td', { class: 'num' }, w && txt(fa, w) ? money(txt(fa, w)) : '—') : null,
@@ -320,11 +328,11 @@ const KsefInvoice = (() => {
           h(
             'tr',
             null,
-            h('th', { scope: 'col' }, 'Stawka'),
-            h('th', { class: 'num', scope: 'col' }, `Netto (${currency})`),
-            h('th', { class: 'num', scope: 'col' }, `VAT (${currency})`),
-            showPln ? h('th', { class: 'num', scope: 'col' }, 'VAT (PLN)') : null,
-            h('th', { class: 'num', scope: 'col' }, `Brutto (${currency})`)
+            h('th', { scope: 'col' }, t('Stawka')),
+            h('th', { class: 'num', scope: 'col' }, t('Netto ({0})', currency)),
+            h('th', { class: 'num', scope: 'col' }, t('VAT ({0})', currency)),
+            showPln ? h('th', { class: 'num', scope: 'col' }, t('VAT (PLN)')) : null,
+            h('th', { class: 'num', scope: 'col' }, t('Brutto ({0})', currency))
           )
         ),
         h('tbody', null, body),
@@ -334,7 +342,7 @@ const KsefInvoice = (() => {
           h(
             'tr',
             null,
-            h('th', { scope: 'row', colspan: showPln ? 4 : 3 }, 'Kwota należności ogółem'),
+            h('th', { scope: 'row', colspan: showPln ? 4 : 3 }, t('Kwota należności ogółem')),
             h('td', { class: 'num total' }, `${money(txt(fa, 'P_15'))} ${currency}`)
           )
         )
@@ -343,19 +351,19 @@ const KsefInvoice = (() => {
   }
 
   function annotations(a) {
-    if (!a) return h('p', { class: 'muted' }, 'Brak adnotacji w pliku.');
+    if (!a) return h('p', { class: 'muted' }, t('Brak adnotacji w pliku.'));
     const items = [];
-    if (is1(a, 'P_16')) items.push('Metoda kasowa');
-    if (is1(a, 'P_17')) items.push('Samofakturowanie');
-    if (is1(a, 'P_18')) items.push('Odwrotne obciążenie');
-    if (is1(a, 'P_18A')) items.push('Mechanizm podzielonej płatności');
+    if (is1(a, 'P_16')) items.push(t('Metoda kasowa'));
+    if (is1(a, 'P_17')) items.push(t('Samofakturowanie'));
+    if (is1(a, 'P_18')) items.push(t('Odwrotne obciążenie'));
+    if (is1(a, 'P_18A')) items.push(t('Mechanizm podzielonej płatności'));
     const zw = kid(a, 'Zwolnienie');
     if (is1(zw, 'P_19')) {
       const basis = txt(zw, 'P_19A') || txt(zw, 'P_19B') || txt(zw, 'P_19C');
-      items.push(`Zwolnienie z VAT${basis ? ` – podstawa: ${basis}` : ''}`);
+      items.push(basis ? t('Zwolnienie z VAT – podstawa: {0}', basis) : t('Zwolnienie z VAT'));
     }
-    if (is1(a, 'NoweSrodkiTransportu/P_22')) items.push('Wewnątrzwspólnotowa dostawa nowych środków transportu');
-    if (is1(a, 'P_23')) items.push('Procedura uproszczona – transakcja trójstronna (WE)');
+    if (is1(a, 'NoweSrodkiTransportu/P_22')) items.push(t('Wewnątrzwspólnotowa dostawa nowych środków transportu'));
+    if (is1(a, 'P_23')) items.push(t('Procedura uproszczona – transakcja trójstronna (WE)'));
     const pm = kid(a, 'PMarzy');
     if (is1(pm, 'P_PMarzy')) {
       const kind =
@@ -364,51 +372,50 @@ const KsefInvoice = (() => {
         (is1(pm, 'P_PMarzy_3_2') && 'dzieła sztuki') ||
         (is1(pm, 'P_PMarzy_3_3') && 'przedmioty kolekcjonerskie i antyki') ||
         '';
-      items.push(`Procedura marży${kind ? ` – ${kind}` : ''}`);
+      items.push(kind ? `${t('Procedura marży')} – ${t(kind)}` : t('Procedura marży'));
     }
     return items.length
       ? h('ul', { class: 'tags' }, items.map((i) => h('li', null, i)))
-      : h('p', { class: 'muted' }, 'Brak szczególnych adnotacji.');
+      : h('p', { class: 'muted' }, t('Brak szczególnych adnotacji.'));
   }
 
   function bankAccounts(list, title) {
     return list.map((rb) =>
       kv([
         [title, h('span', { class: 'mono' }, account(txt(rb, 'NrRB')))],
-        ['SWIFT', txt(rb, 'SWIFT')],
-        ['Bank', txt(rb, 'NazwaBanku')],
-        ['Opis rachunku', txt(rb, 'OpisRachunku')],
-        ['Rachunek własny banku', is1(rb, 'RachunekWlasnyBanku') ? 'tak' : ''],
+        [t('SWIFT'), txt(rb, 'SWIFT')],
+        [t('Bank'), txt(rb, 'NazwaBanku')],
+        [t('Opis rachunku'), txt(rb, 'OpisRachunku')],
+        [t('Rachunek własny banku'), is1(rb, 'RachunekWlasnyBanku') ? t('tak') : ''],
       ])
     );
   }
 
   function payment(p, currency) {
     if (!p) return null;
-    const terms = kids(p, 'TerminPlatnosci').map((t) => {
-      const d = txt(t, 'Termin');
-      const opis = kid(t, 'TerminOpis');
+    const terms = kids(p, 'TerminPlatnosci').map((tp) => {
+      const d = txt(tp, 'Termin');
+      const opis = kid(tp, 'TerminOpis');
       const desc = opis ? [txt(opis, 'Ilosc'), txt(opis, 'Jednostka'), txt(opis, 'ZdarzeniePoczatkowe')].filter(Boolean).join(' ') : '';
       return [date(d), desc].filter(Boolean).join(' – ');
     });
-    const form = is1(p, 'PlatnoscInna') ? txt(p, 'OpisPlatnosci') : PAYMENT_FORM[txt(p, 'FormaPlatnosci')] || txt(p, 'FormaPlatnosci');
     const partial = kids(p, 'ZaplataCzesciowa').map(
       (z) => `${money(txt(z, 'KwotaZaplatyCzesciowej'))} ${currency} – ${date(txt(z, 'DataZaplatyCzesciowej'))}`
     );
     const skonto = kid(p, 'Skonto');
     return section(
-      'Płatność',
+      t('Płatność'),
       kv([
-        ['Status', is1(p, 'Zaplacono') ? h('span', { class: 'badge ok' }, `Zapłacono ${date(txt(p, 'DataZaplaty'))}`) : ''],
-        ['Zapłaty częściowe', partial.length ? h('span', { class: 'multiline' }, partial.join('\n')) : ''],
-        ['Termin płatności', terms.length ? h('span', { class: 'multiline' }, terms.join('\n')) : ''],
-        ['Forma płatności', form],
-        ['Skonto', skonto ? `${txt(skonto, 'WysokoscSkonta')} – ${txt(skonto, 'WarunkiSkonta')}` : ''],
-        ['Link do płatności', txt(p, 'LinkDoPlatnosci')],
-        ['Identyfikator płatności KSeF', txt(p, 'IPKSeF')],
+        [t('Status'), is1(p, 'Zaplacono') ? h('span', { class: 'badge ok' }, `${t('Zapłacono')} ${date(txt(p, 'DataZaplaty'))}`) : ''],
+        [t('Zapłaty częściowe'), partial.length ? h('span', { class: 'multiline' }, partial.join('\n')) : ''],
+        [t('Termin płatności'), terms.length ? h('span', { class: 'multiline' }, terms.join('\n')) : ''],
+        [t('Forma płatności'), paymentFormLabel(p)],
+        [t('Skonto'), skonto ? `${txt(skonto, 'WysokoscSkonta')} – ${txt(skonto, 'WarunkiSkonta')}` : ''],
+        [t('Link do płatności'), txt(p, 'LinkDoPlatnosci')],
+        [t('Identyfikator płatności KSeF'), txt(p, 'IPKSeF')],
       ]),
-      bankAccounts(kids(p, 'RachunekBankowy'), 'Rachunek bankowy'),
-      bankAccounts(kids(p, 'RachunekBankowyFaktora'), 'Rachunek faktora')
+      bankAccounts(kids(p, 'RachunekBankowy'), t('Rachunek bankowy')),
+      bankAccounts(kids(p, 'RachunekBankowyFaktora'), t('Rachunek faktora'))
     );
   }
 
@@ -417,18 +424,19 @@ const KsefInvoice = (() => {
     if (!kind.startsWith('KOR') && !kid(fa, 'DaneFaKorygowanej')) return null;
     const corrected = kids(fa, 'DaneFaKorygowanej').map((d) =>
       kv([
-        ['Numer faktury korygowanej', txt(d, 'NrFaKorygowanej')],
-        ['Data wystawienia', date(txt(d, 'DataWystFaKorygowanej'))],
-        ['Numer KSeF', is1(d, 'NrKSeF') ? h('span', { class: 'mono' }, txt(d, 'NrKSeFFaKorygowanej')) : 'faktura spoza KSeF'],
+        [t('Numer faktury korygowanej'), txt(d, 'NrFaKorygowanej')],
+        [t('Data wystawienia'), date(txt(d, 'DataWystFaKorygowanej'))],
+        [t('Numer KSeF'), is1(d, 'NrKSeF') ? h('span', { class: 'mono' }, txt(d, 'NrKSeFFaKorygowanej')) : t('faktura spoza KSeF')],
       ])
     );
+    const ct = CORRECTION_TYPE[txt(fa, 'TypKorekty')];
     return section(
-      'Dane korekty',
+      t('Dane korekty'),
       kv([
-        ['Przyczyna korekty', txt(fa, 'PrzyczynaKorekty')],
-        ['Typ korekty', CORRECTION_TYPE[txt(fa, 'TypKorekty')] || txt(fa, 'TypKorekty')],
-        ['Okres faktury korygowanej', txt(fa, 'OkresFaKorygowanej')],
-        ['Poprawny numer faktury korygowanej', txt(fa, 'NrFaKorygowany')],
+        [t('Przyczyna korekty'), txt(fa, 'PrzyczynaKorekty')],
+        [t('Typ korekty'), ct ? t(ct) : txt(fa, 'TypKorekty')],
+        [t('Okres faktury korygowanej'), txt(fa, 'OkresFaKorygowanej')],
+        [t('Poprawny numer faktury korygowanej'), txt(fa, 'NrFaKorygowany')],
       ]),
       corrected
     );
@@ -450,38 +458,41 @@ const KsefInvoice = (() => {
     return `${QR_HOSTS[env] || QR_HOSTS.prod}/invoice/${sellerNip}/${m[3]}-${m[2]}-${m[1]}/${sha256}`;
   }
 
+  // The QR controls are page chrome (not printed), so they use ui(); the printed label is language-neutral.
   function qrBox(root, fa, meta) {
     const nip = txt(root, 'Podmiot1/DaneIdentyfikacyjne/NIP');
     const p1 = txt(fa, 'P_1');
     if (!nip || !p1) return null;
     if (!meta.sha256 || typeof QrCode === 'undefined') {
-      return h('div', { class: 'qr-box' }, h('p', { class: 'muted small' }, 'Kod QR KSeF niedostępny – przeglądarka nie udostępnia funkcji SHA-256 (wymagane HTTPS).'));
+      return h('div', { class: 'qr-box' }, h('p', { class: 'muted small' }, ui('Kod QR KSeF niedostępny – przeglądarka nie udostępnia funkcji SHA-256 (wymagane HTTPS).')));
     }
 
-    const state = { env: 'prod', ksef: meta.ksefNumber || '' };
+    const state = { env: meta.qrEnv || 'prod', ksef: meta.ksefNumber || '' };
     const codeHolder = h('div', { class: 'qr-code' });
-    const label = h('figcaption', { class: 'qr-label mono' });
-    const link = h('a', { class: 'qr-link', target: '_blank', rel: 'noopener noreferrer' }, 'Sprawdź fakturę w KSeF ↗');
-    const warn = h('p', { class: 'qr-warn small', hidden: true }, 'Nieprawidłowy format numeru KSeF – pod kodem pokazano „OFFLINE”.');
+    const caption = h('figcaption', { class: 'qr-label mono' });
+    const link = h('a', { class: 'qr-link', target: '_blank', rel: 'noopener noreferrer' }, ui('Sprawdź fakturę w KSeF ↗'));
+    const warn = h('p', { class: 'qr-warn small', hidden: true }, ui('Nieprawidłowy format numeru KSeF – pod kodem pokazano „OFFLINE”.'));
     const ksefInput = h('input', {
       type: 'text', class: 'qr-input mono', value: state.ksef, spellcheck: 'false', autocomplete: 'off',
-      placeholder: '1234567890-20260101-XXXXXXXXXXXX-XX', 'aria-label': 'Numer KSeF faktury',
+      placeholder: '1234567890-20260101-XXXXXXXXXXXX-XX', 'aria-label': ui('Numer KSeF faktury'),
     });
     const envSelect = h(
       'select',
-      { class: 'qr-env', 'aria-label': 'Środowisko KSeF' },
-      h('option', { value: 'prod' }, 'Produkcyjne'),
-      h('option', { value: 'demo' }, 'Demo'),
-      h('option', { value: 'test' }, 'Testowe')
+      { class: 'qr-env', 'aria-label': ui('Środowisko KSeF') },
+      h('option', { value: 'prod' }, ui('Produkcyjne')),
+      h('option', { value: 'demo' }, ui('Demo')),
+      h('option', { value: 'test' }, ui('Testowe'))
     );
+    envSelect.value = state.env;
 
     function update() {
       const url = verificationUrl(nip, p1, meta.sha256, state.env);
       const ksef = state.ksef.trim().toUpperCase();
       const valid = KSEF_NUMBER_RE.test(ksef);
       warn.hidden = !ksef || valid;
-      label.textContent = valid ? ksef : 'OFFLINE';
-      meta.ksefNumber = valid ? ksef : ''; // shared with exports
+      caption.textContent = valid ? ksef : 'OFFLINE';
+      meta.ksefNumber = valid ? ksef : ''; // shared with exports and re-renders
+      meta.qrEnv = state.env;
       link.setAttribute('href', url);
       codeHolder.replaceChildren(QrCode.toSvgElement(QrCode.encodeText(url, 'M'), { border: 4, title: url }));
     }
@@ -498,15 +509,15 @@ const KsefInvoice = (() => {
     return h(
       'div',
       { class: 'qr-box' },
-      h('figure', { class: 'qr-figure' }, codeHolder, label),
+      h('figure', { class: 'qr-figure' }, codeHolder, caption),
       h(
         'div',
         { class: 'qr-controls no-print' },
-        h('label', null, h('span', null, 'Numer KSeF'), ksefInput),
+        h('label', null, h('span', null, ui('Numer KSeF')), ksefInput),
         warn,
-        h('label', null, h('span', null, 'Środowisko'), envSelect),
+        h('label', null, h('span', null, ui('Środowisko')), envSelect),
         link,
-        h('p', { class: 'muted small' }, 'Kod I (weryfikacja faktury) zgodny ze specyfikacją MF. Jest poprawny tylko dla dokładnie tego pliku XML, który trafił do KSeF.')
+        h('p', { class: 'muted small' }, ui('Kod I (weryfikacja faktury) zgodny ze specyfikacją MF. Jest poprawny tylko dla dokładnie tego pliku XML, który trafił do KSeF.'))
       )
     );
   }
@@ -523,11 +534,11 @@ const KsefInvoice = (() => {
   function parse(xmlText) {
     const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
     const err = doc.getElementsByTagName('parsererror')[0];
-    if (err) return { ok: false, error: 'Plik nie jest poprawnym dokumentem XML.' };
+    if (err) return { ok: false, error: ui('Plik nie jest poprawnym dokumentem XML.') };
     const root = doc.documentElement;
     if (root.localName !== 'Faktura') {
-      const hint = root.localName === 'Potwierdzenie' ? ' Wygląda na UPO (urzędowe poświadczenie odbioru), a nie na fakturę.' : '';
-      return { ok: false, error: `To nie jest faktura ustrukturyzowana KSeF (główny element: <${root.localName}>).${hint}` };
+      const hint = root.localName === 'Potwierdzenie' ? ui(' Wygląda na UPO (urzędowe poświadczenie odbioru), a nie na fakturę.') : '';
+      return { ok: false, error: ui('To nie jest faktura ustrukturyzowana KSeF (główny element: <{0}>).', root.localName) + hint };
     }
     const code = at(root, 'Naglowek/KodFormularza');
     const version = code ? code.getAttribute('kodSystemowy') || '' : '';
@@ -544,12 +555,12 @@ const KsefInvoice = (() => {
 
     const versionNote =
       parsed.version && !/FA \((2|3)\)/.test(parsed.version)
-        ? h('p', { class: 'notice' }, `Nieznana wersja schematu (${parsed.version}). Część danych może być pokazana w formie surowej.`)
+        ? h('p', { class: 'notice' }, t('Nieznana wersja schematu ({0}). Część danych może być pokazana w formie surowej.', parsed.version))
         : null;
 
     const extraFa = kids(fa).filter((c) => !HANDLED_FA.has(c.localName) && !isVatField(c.localName));
-    const extraRoot = kids(root).filter((c) => ['Zalacznik', 'PodmiotUpowazniony'].includes(c.localName) === false &&
-      !['Naglowek', 'Podmiot1', 'Podmiot2', 'Podmiot3', 'Fa', 'Stopka'].includes(c.localName));
+    const extraRoot = kids(root).filter((c) =>
+      !['Naglowek', 'Podmiot1', 'Podmiot2', 'Podmiot3', 'PodmiotUpowazniony', 'Fa', 'Stopka', 'Zalacznik'].includes(c.localName));
 
     const opisy = kids(fa, 'DodatkowyOpis');
     const stopka = kid(root, 'Stopka');
@@ -558,25 +569,25 @@ const KsefInvoice = (() => {
 
     return h(
       'article',
-      { class: 'invoice' },
+      { class: 'invoice', lang: I18n.mode === 'pl' ? 'pl' : 'en' },
       h(
         'header',
         { class: 'inv-head' },
         h(
           'div',
           null,
-          h('p', { class: 'inv-kind' }, INVOICE_KIND[kind] || kind || 'Faktura'),
-          h('h2', null, `Nr ${txt(fa, 'P_2') || '—'}`),
-          meta.ksefNumber ? h('p', { class: 'mono ksef-no' }, `Numer KSeF: ${meta.ksefNumber}`) : null
+          h('p', { class: 'inv-kind' }, kindLabel(kind) || t('Faktura')),
+          h('h2', null, `${t('Nr')} ${txt(fa, 'P_2') || '—'}`),
+          meta.ksefNumber ? h('p', { class: 'mono ksef-no' }, `${t('Numer KSeF')}: ${meta.ksefNumber}`) : null
         ),
         kv([
-          ['Data wystawienia', date(txt(fa, 'P_1'))],
-          ['Miejsce wystawienia', txt(fa, 'P_1M')],
-          ['Data dostawy / wykonania', date(txt(fa, 'P_6'))],
-          ['Okres', okres ? `${date(txt(okres, 'P_6_Od'))} – ${date(txt(okres, 'P_6_Do'))}` : ''],
-          ['Waluta', currency],
-          ['Kurs waluty', txt(fa, 'KursWalutyZ')],
-          ['Nr WZ', kids(fa, 'WZ').map((w) => w.textContent.trim()).join(', ')],
+          [t('Data wystawienia'), date(txt(fa, 'P_1'))],
+          [t('Miejsce wystawienia'), txt(fa, 'P_1M')],
+          [t('Data dostawy / wykonania'), date(txt(fa, 'P_6'))],
+          [t('Okres'), okres ? `${date(txt(okres, 'P_6_Od'))} – ${date(txt(okres, 'P_6_Do'))}` : ''],
+          [t('Waluta'), currency],
+          [t('Kurs waluty'), txt(fa, 'KursWalutyZ')],
+          [t('Nr WZ'), kids(fa, 'WZ').map((w) => w.textContent.trim()).join(', ')],
         ]),
         qrBox(root, fa, meta)
       ),
@@ -584,33 +595,35 @@ const KsefInvoice = (() => {
       h(
         'div',
         { class: 'parties' },
-        party(kid(root, 'Podmiot1'), 'Sprzedawca'),
-        party(kid(root, 'Podmiot2'), 'Nabywca'),
-        kids(root, 'Podmiot3').map((p) => party(p, 'Podmiot trzeci')),
-        party(kid(root, 'PodmiotUpowazniony'), 'Podmiot upoważniony')
+        party(kid(root, 'Podmiot1'), t('Sprzedawca')),
+        party(kid(root, 'Podmiot2'), t('Nabywca')),
+        kids(root, 'Podmiot3').map((p) => party(p, t('Podmiot trzeci'))),
+        party(kid(root, 'PodmiotUpowazniony'), t('Podmiot upoważniony'))
       ),
       correction(fa),
-      section('Pozycje', lineTable(kids(fa, 'FaWiersz'), currency) || h('p', { class: 'muted' }, 'Faktura nie zawiera pozycji.')),
+      section(t('Pozycje'), lineTable(kids(fa, 'FaWiersz'), currency) || h('p', { class: 'muted' }, t('Faktura nie zawiera pozycji.'))),
       zamowienie
         ? section(
-            'Zamówienie (faktura zaliczkowa)',
-            kv([['Wartość zamówienia', `${money(txt(zamowienie, 'WartoscZamowienia'))} ${currency}`]]),
+            t('Zamówienie (faktura zaliczkowa)'),
+            kv([[t('Wartość zamówienia'), `${money(txt(zamowienie, 'WartoscZamowienia'))} ${currency}`]]),
             lineTable(kids(zamowienie, 'ZamowienieWiersz'), currency, 'Z')
           )
         : null,
-      section('Podsumowanie VAT', vatSummary(fa, currency)),
-      section('Adnotacje', annotations(kid(fa, 'Adnotacje'))),
+      section(t('Podsumowanie VAT'), vatSummary(fa, currency)),
+      section(t('Adnotacje'), annotations(kid(fa, 'Adnotacje'))),
       payment(kid(fa, 'Platnosc'), currency),
-      opisy.length ? section('Dodatkowe informacje', kv(opisy.map((o) => [txt(o, 'Klucz'), txt(o, 'Wartosc')]))) : null,
-      extraFa.length ? section('Pozostałe dane faktury', h('dl', { class: 'kv generic' }, extraFa.map((c) => [h('dt', null, LABELS[c.localName] || c.localName), h('dd', null, generic(c))]))) : null,
-      kids(root, 'Zalacznik').map((z) => section('Załącznik', generic(z))),
-      extraRoot.length ? section('Inne elementy', extraRoot.map(generic)) : null,
+      opisy.length ? section(t('Dodatkowe informacje'), kv(opisy.map((o) => [txt(o, 'Klucz'), txt(o, 'Wartosc')]))) : null,
+      extraFa.length
+        ? section(t('Pozostałe dane faktury'), h('dl', { class: 'kv generic' }, extraFa.map((c) => [h('dt', null, label(c.localName)), h('dd', null, generic(c))])))
+        : null,
+      kids(root, 'Zalacznik').map((z) => section(t('Załącznik'), generic(z))),
+      extraRoot.length ? section(t('Inne elementy'), extraRoot.map(generic)) : null,
       stopka
         ? section(
-            'Stopka',
+            t('Stopka'),
             kids(stopka, 'Informacje').map((i) => h('p', { class: 'multiline' }, txt(i, 'StopkaFaktury'))),
             kv([
-              ['Pełna nazwa', txt(rejestry, 'PelnaNazwa')],
+              [t('Pełna nazwa'), txt(rejestry, 'PelnaNazwa')],
               ['KRS', txt(rejestry, 'KRS')],
               ['REGON', txt(rejestry, 'REGON')],
               ['BDO', txt(rejestry, 'BDO')],
@@ -621,20 +634,20 @@ const KsefInvoice = (() => {
         'footer',
         { class: 'inv-tech' },
         kv([
-          ['Plik', meta.fileName || ''],
-          ['Schemat', parsed.version],
-          ['Wytworzono', date(txt(root, 'Naglowek/DataWytworzeniaFa'))],
-          ['System', txt(root, 'Naglowek/SystemInfo')],
-          ['SHA-256 pliku', meta.sha256 ? h('span', { class: 'mono' }, meta.sha256) : ''],
+          [t('Plik'), meta.fileName || ''],
+          [t('Schemat'), parsed.version],
+          [t('Wytworzono'), date(txt(root, 'Naglowek/DataWytworzeniaFa'))],
+          [t('System'), txt(root, 'Naglowek/SystemInfo')],
+          [t('SHA-256 pliku'), meta.sha256 ? h('span', { class: 'mono' }, meta.sha256) : ''],
         ]),
-        h('p', { class: 'muted small' }, 'Wizualizacja przygotowana w przeglądarce na podstawie pliku XML. Nie jest dokumentem urzędowym – wiążąca jest faktura w KSeF.')
+        h('p', { class: 'muted small' }, t('Wizualizacja przygotowana w przeglądarce na podstawie pliku XML. Nie jest dokumentem urzędowym – wiążąca jest faktura w KSeF.'))
       )
     );
   }
 
   /**
    * Flat data for exports. Amounts are Numbers (or null when absent), dates are 'YYYY-MM-DD' strings.
-   * Returns { invoice: {...}, lines: [{...}] }
+   * Text values follow the current invoice language. Returns { invoice: {...}, lines: [{...}] }
    */
   function extract(parsed, meta = {}) {
     const root = parsed.root;
@@ -655,12 +668,13 @@ const KsefInvoice = (() => {
     const fileName = meta.fileName || '';
     const number = txt(fa, 'P_2');
     const sellerNip = txt(root, 'Podmiot1/DaneIdentyfikacyjne/NIP');
+    const yesNo = (b) => (b ? t('tak') : t('nie'));
 
     const invoice = {
       fileName,
       ksefNumber: meta.ksefNumber || '',
       kind: txt(fa, 'RodzajFaktury'),
-      kindLabel: INVOICE_KIND[txt(fa, 'RodzajFaktury')] || txt(fa, 'RodzajFaktury'),
+      kindLabel: kindLabel(txt(fa, 'RodzajFaktury')),
       number,
       issueDate: txt(fa, 'P_1'),
       saleDate: txt(fa, 'P_6') || txt(okres, 'P_6_Do'),
@@ -675,11 +689,11 @@ const KsefInvoice = (() => {
       vatPln: sumFields(/^P_14_\d+W$/),
       exchangeRate: n(txt(fa, 'KursWalutyZ')),
       dueDate: txt(p, 'TerminPlatnosci/Termin'),
-      paymentForm: is1(p, 'PlatnoscInna') ? txt(p, 'OpisPlatnosci') : PAYMENT_FORM[txt(p, 'FormaPlatnosci')] || txt(p, 'FormaPlatnosci'),
-      paid: is1(p, 'Zaplacono') ? 'tak' : 'nie',
+      paymentForm: paymentFormLabel(p),
+      paid: yesNo(is1(p, 'Zaplacono')),
       paymentDate: txt(p, 'DataZaplaty'),
       bankAccount: txt(p, 'RachunekBankowy/NrRB'),
-      splitPayment: is1(fa, 'Adnotacje/P_18A') ? 'tak' : 'nie',
+      splitPayment: yesNo(is1(fa, 'Adnotacje/P_18A')),
       correctedNumber: kids(fa, 'DaneFaKorygowanej').map((d) => txt(d, 'NrFaKorygowanej')).join(', '),
       correctionReason: txt(fa, 'PrzyczynaKorekty'),
       sha256: meta.sha256 || '',
@@ -705,7 +719,7 @@ const KsefInvoice = (() => {
       netValue: n(txt(r, 'P_11')),
       grossValue: n(txt(r, 'P_11A')),
       currency,
-      beforeCorrection: is1(r, 'StanPrzed') ? 'tak' : '',
+      beforeCorrection: is1(r, 'StanPrzed') ? t('tak') : '',
     }));
 
     return { invoice, lines };

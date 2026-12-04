@@ -7,6 +7,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Podgląd faktury KSeF – otwórz plik XML online, bez wysyłania | Darmowa przeglądarka FA(3)</title>
   <meta name="description" content="Darmowy podgląd faktur KSeF. Otwórz plik XML (FA(3) i FA(2)), zobacz fakturę w czytelnej formie i zapisz ją jako PDF. Plik nie opuszcza Twojego komputera.">
+  <!-- TODO on deploy: make hreflang URLs absolute (https://your-domain/...) -->
+  <link rel="alternate" hreflang="pl" href="./">
+  <link rel="alternate" hreflang="en" href="en/">
+  <link rel="alternate" hreflang="x-default" href="./">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -20,6 +24,7 @@
         <a href="#faq">Pytania</a>
         <a href="#prywatnosc">Prywatność</a>
       </nav>
+      <a class="lang-switch" href="en/" hreflang="en" lang="en">English</a>
     </div>
   </header>
 
@@ -44,6 +49,13 @@
 
       <div id="results-toolbar" class="results-toolbar" hidden>
         <span id="results-count"></span>
+        <label class="lang-pick">Język faktury
+          <select id="invoice-lang">
+            <option value="pl">Polski</option>
+            <option value="en">English</option>
+            <option value="en-pl">English + Polski</option>
+          </select>
+        </label>
         <span class="spacer"></span>
         <button type="button" class="btn" data-export="xlsx" title="Arkusze: Faktury i Pozycje">Excel (.xlsx)</button>
         <button type="button" class="btn ghost" data-export="csv" title="Jeden wiersz na fakturę">CSV – faktury</button>
@@ -98,6 +110,10 @@
         <p>Wczytaj kilka plików XML naraz i kliknij „Excel (.xlsx)”. Dostaniesz arkusz „Faktury” (jeden wiersz na fakturę: numer, daty, NIP-y, netto, VAT, brutto, termin płatności, rachunek, link weryfikacyjny) i arkusz „Pozycje” (wszystkie pozycje wszystkich faktur). Pliki CSV używają średnika i przecinka dziesiętnego, więc otwierają się poprawnie w polskim Excelu.</p>
       </details>
       <details>
+        <summary>Czy mogę pokazać fakturę po angielsku zagranicznemu kontrahentowi?</summary>
+        <p>Tak. Po wczytaniu pliku wybierz „Język faktury”: English albo English + Polski (etykiety w dwóch językach). Dane z faktury zostają bez zmian, tłumaczone są tylko nagłówki i opisy pól. Eksport do Excela i CSV też będzie po angielsku.</p>
+      </details>
+      <details>
         <summary>Gdzie jest numer KSeF faktury?</summary>
         <p>Numer KSeF nadaje system po przyjęciu faktury, więc nie ma go w samym pliku XML. Jeśli nazwa pliku zawiera numer KSeF (tak nazywa pliki wiele programów), narzędzie pokaże go w nagłówku.</p>
       </details>
@@ -115,6 +131,7 @@
     </div>
   </footer>
 
+  <script src="js/i18n.js"></script>
   <script src="js/qr.js"></script>
   <script src="js/invoice.js"></script>
   <script src="js/export.js"></script>

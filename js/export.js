@@ -38,7 +38,7 @@ const InvoiceExport = (() => {
     ['fileName', 'Plik', 'text'],
     ['number', 'Numer faktury', 'text'],
     ['lp', 'Lp.', 'number'],
-    ['name', 'Nazwa', 'text'],
+    ['name', 'Nazwa towaru/usługi', 'text'],
     ['index', 'Indeks', 'text'],
     ['gtin', 'GTIN', 'text'],
     ['pkwiu', 'PKWiU', 'text'],
@@ -57,15 +57,19 @@ const InvoiceExport = (() => {
   ];
 
   // ---------- CSV ----------
-  function csvCell(value, type) {
+  // Polish mode: ';' + decimal comma (Polish Excel). English modes: ',' + decimal point.
+  const csvStyle = () => (I18n.mode === 'pl' ? { sep: ';', dec: ',' } : { sep: ',', dec: '.' });
+
+  function csvCell(value, type, style) {
     if (value === null || value === undefined) return '';
-    let s = typeof value === 'number' ? String(value).replace('.', ',') : String(value);
+    let s = typeof value === 'number' ? String(value).replace('.', style.dec) : String(value);
     if (type === 'text' && /^[=+\-@]/.test(s)) s = `'${s}`; // avoid formula injection in spreadsheet apps
-    return /[;"\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    return /[;,"\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   }
   function toCsv(rows, columns) {
-    const lines = [columns.map(([, head]) => csvCell(head, 'text')).join(';')];
-    for (const r of rows) lines.push(columns.map(([key, , type]) => csvCell(r[key], type)).join(';'));
+    const style = csvStyle();
+    const lines = [columns.map(([, head]) => csvCell(I18n.t(head), 'text', style)).join(style.sep)];
+    for (const r of rows) lines.push(columns.map(([key, , type]) => csvCell(r[key], type, style)).join(style.sep));
     return '﻿' + lines.join('\r\n') + '\r\n';
   }
 
@@ -90,7 +94,8 @@ const InvoiceExport = (() => {
   const STYLE = { header: 1, money: 2, date: 3, number: 4 };
 
   function sheetXml(rows, columns) {
-    const widths = columns.map(([, head, type]) => (type === 'text' ? Math.max(12, Math.min(48, head.length + 2)) : Math.max(12, head.length + 2)));
+    const heads = columns.map(([, head]) => I18n.t(head));
+    const widths = columns.map(([, , type], i) => Math.max(12, Math.min(type === 'text' ? 48 : 30, heads[i].length + 2)));
     const cell = (ref, value, type) => {
       if (value === null || value === undefined || value === '') return '';
       if (type === 'date') {
@@ -102,7 +107,7 @@ const InvoiceExport = (() => {
       }
       return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${esc(value)}</t></is></c>`;
     };
-    const header = columns.map(([, head], i) => `<c r="${colName(i)}1" s="${STYLE.header}" t="inlineStr"><is><t>${esc(head)}</t></is></c>`).join('');
+    const header = heads.map((head, i) => `<c r="${colName(i)}1" s="${STYLE.header}" t="inlineStr"><is><t>${esc(head)}</t></is></c>`).join('');
     const body = rows
       .map((r, ri) => {
         const rowNo = ri + 2;
@@ -248,8 +253,9 @@ const InvoiceExport = (() => {
     const lines = extracted.flatMap((e) => e.lines);
     return zip(
       workbookFiles([
-        { name: 'Faktury', rows: invoices, columns: INVOICE_COLUMNS },
-        { name: 'Pozycje', rows: lines, columns: LINE_COLUMNS },
+        // Sheet names may not contain '/', so they are never bilingual.
+        { name: I18n.mode === 'pl' ? 'Faktury' : 'Invoices', rows: invoices, columns: INVOICE_COLUMNS },
+        { name: I18n.mode === 'pl' ? 'Pozycje' : 'Items', rows: lines, columns: LINE_COLUMNS },
       ])
     );
   }
