@@ -10,13 +10,24 @@
   <link rel="alternate" hreflang="pl" href="https://podgladksef.matti12141.workers.dev/polityka-prywatnosci/">
   <link rel="alternate" hreflang="en" href="https://podgladksef.matti12141.workers.dev/en/privacy/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/js/theme-init.js"></script>
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
   <header class="site-head">
-    <div class="wrap">
-      <p class="logo"><a href="/" class="logo-link">Podgląd<span>KSeF</span></a></p>
-      <a class="lang-switch" href="/en/privacy/" hreflang="en" lang="en">English</a>
+    <div class="wrap head-row">
+      <a class="logo" href="/">
+        <svg viewBox="0 0 26 30" aria-hidden="true"><path class="mark-page" d="M1.5 1.5h15l8 8v19h-23z" stroke-width="1.5" stroke-linejoin="round"/><path class="mark-fold" d="M16.5 1.5v8h8z"/><path class="mark-line" d="M6 14h14M6 18.5h14M6 23h8" stroke-width="1.5"/></svg>
+        Podgląd KSeF
+      </a>
+      <div class="head-tools">
+        <a class="lang-switch" href="/en/privacy/" hreflang="en" lang="en">EN</a>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle data-label-dark="Włącz tryb ciemny" data-label-light="Włącz tryb jasny" aria-label="Włącz tryb ciemny">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" stroke-linejoin="round"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke-linecap="round"/></svg>
+        </button>
+        <a class="cta solid small" href="/#tool">Otwórz fakturę</a>
+      </div>
     </div>
   </header>
 
@@ -60,8 +71,8 @@
       kraj, typ przeglądarki). Podstawa prawna: prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).</p>
 
     <h2>6. Pliki cookies i pamięć przeglądarki</h2>
-    <p>Serwis nie używa obecnie plików cookies. W pamięci przeglądarki (localStorage) zapisywany jest tylko wybrany
-      język faktury – nie są to dane osobowe i możesz je usunąć, czyszcząc dane witryny w przeglądarce.</p>
+    <p>Serwis nie używa obecnie plików cookies. W pamięci przeglądarki (localStorage) zapisywane są tylko wybrany
+      język faktury i wybrany motyw strony (jasny lub ciemny) – nie są to dane osobowe i możesz je usunąć, czyszcząc dane witryny w przeglądarce.</p>
     <!-- UZUPEŁNIJ przed dodaniem reklam: opis Google AdSense, plików cookies reklamowych, partnerów reklamowych
          i baneru zgody (CMP zgodny z TCF). Bez tego nie włączaj reklam dla użytkowników z UE. -->
 
@@ -78,9 +89,14 @@
 
   <footer class="site-foot">
     <div class="wrap">
-      <p>Narzędzie niezależne – niepowiązane z Ministerstwem Finansów ani Krajową Administracją Skarbową.</p>
+      <p class="foot-word">Podgląd KSeF</p>
+      <div class="foot-grid">
+        <p>Narzędzie niezależne – niepowiązane z Ministerstwem Finansów ani Krajową Administracją Skarbową.</p>
+        <p class="foot-links"><a href="/">Podgląd faktur</a><a href="/en/privacy/" hreflang="en" lang="en">English version</a></p>
+      </div>
     </div>
   </footer>
+  <script src="/js/site.js"></script>
   <!-- Cloudflare Web Analytics (cookieless) --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3a41906cbc76406da97504c70d9659ae"}'></script>
 </body>
 </html>

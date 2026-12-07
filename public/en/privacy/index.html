@@ -10,13 +10,24 @@
   <link rel="alternate" hreflang="pl" href="https://podgladksef.matti12141.workers.dev/polityka-prywatnosci/">
   <link rel="alternate" hreflang="en" href="https://podgladksef.matti12141.workers.dev/en/privacy/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/js/theme-init.js"></script>
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
   <header class="site-head">
-    <div class="wrap">
-      <p class="logo"><a href="/en/" class="logo-link">KSeF<span>Viewer</span></a></p>
-      <a class="lang-switch" href="/polityka-prywatnosci/" hreflang="pl" lang="pl">Polski</a>
+    <div class="wrap head-row">
+      <a class="logo" href="/en/">
+        <svg viewBox="0 0 26 30" aria-hidden="true"><path class="mark-page" d="M1.5 1.5h15l8 8v19h-23z" stroke-width="1.5" stroke-linejoin="round"/><path class="mark-fold" d="M16.5 1.5v8h8z"/><path class="mark-line" d="M6 14h14M6 18.5h14M6 23h8" stroke-width="1.5"/></svg>
+        KSeF Viewer
+      </a>
+      <div class="head-tools">
+        <a class="lang-switch" href="/polityka-prywatnosci/" hreflang="pl" lang="pl">PL</a>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" stroke-linejoin="round"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke-linecap="round"/></svg>
+        </button>
+        <a class="cta solid small" href="/en/#tool">Open an invoice</a>
+      </div>
     </div>
   </header>
 
@@ -58,8 +69,8 @@
       Legal basis: legitimate interest (Art. 6(1)(f) GDPR).</p>
 
     <h2>6. Cookies and browser storage</h2>
-    <p>The site currently uses no cookies. Only your chosen invoice language is saved in browser storage (localStorage);
-      it is not personal data and you can remove it by clearing the site data in your browser.</p>
+    <p>The site currently uses no cookies. Only your chosen invoice language and page theme (light or dark) are saved in browser storage
+      (localStorage); this is not personal data and you can remove it by clearing the site data in your browser.</p>
     <!-- FILL IN before adding ads: Google AdSense, advertising cookies, ad partners and the consent banner
          (TCF-compliant CMP). Do not enable ads for EU visitors without it. -->
 
@@ -76,9 +87,14 @@
 
   <footer class="site-foot">
     <div class="wrap">
-      <p>Independent tool – not affiliated with the Polish Ministry of Finance or the National Revenue Administration (KAS).</p>
+      <p class="foot-word">KSeF Viewer</p>
+      <div class="foot-grid">
+        <p>Independent tool – not affiliated with the Polish Ministry of Finance or the National Revenue Administration (KAS).</p>
+        <p class="foot-links"><a href="/en/">Invoice viewer</a><a href="/polityka-prywatnosci/" hreflang="pl" lang="pl">Wersja polska</a></p>
+      </div>
     </div>
   </footer>
+  <script src="/js/site.js"></script>
   <!-- Cloudflare Web Analytics (cookieless) --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3a41906cbc76406da97504c70d9659ae"}'></script>
 </body>
 </html>

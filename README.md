@@ -27,7 +27,9 @@ public/                     everything that is served as static assets
   polityka-prywatnosci/     privacy policy (PL)    en/privacy/   privacy policy (EN)
   404.html, favicon.svg, robots.txt, sitemap.xml
   _headers                  Cloudflare security + cache headers (keep CSP in sync with the <meta> tags)
-  css/styles.css            styles incl. print layout
+  css/styles.css            design tokens (light + dark theme), page styles, print layout
+  js/theme-init.js          sets the saved / system theme in <head> before first paint
+  js/site.js                theme toggle, header, mobile menu, hero and scroll-story animations
   js/i18n.js                translations (Polish keys -> English), I18n.t / I18n.ui
   js/invoice.js             parser + renderer + data extraction (KsefInvoice module)
   js/qr.js                  QR code encoder (KOD I)
