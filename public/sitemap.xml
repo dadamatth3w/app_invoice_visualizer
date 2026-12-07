@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://podgladksef.matti12141.workers.dev/</loc>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://podgladksef.matti12141.workers.dev/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://podgladksef.matti12141.workers.dev/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://podgladksef.matti12141.workers.dev/"/>
+    <loc>https://podgladksef.com/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://podgladksef.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://podgladksef.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://podgladksef.com/"/>
   </url>
   <url>
-    <loc>https://podgladksef.matti12141.workers.dev/en/</loc>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://podgladksef.matti12141.workers.dev/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://podgladksef.matti12141.workers.dev/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://podgladksef.matti12141.workers.dev/"/>
+    <loc>https://podgladksef.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://podgladksef.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://podgladksef.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://podgladksef.com/"/>
   </url>
   <url>
-    <loc>https://podgladksef.matti12141.workers.dev/polityka-prywatnosci/</loc>
+    <loc>https://podgladksef.com/polityka-prywatnosci/</loc>
   </url>
   <url>
-    <loc>https://podgladksef.matti12141.workers.dev/en/privacy/</loc>
+    <loc>https://podgladksef.com/en/privacy/</loc>
   </url>
 </urlset>
