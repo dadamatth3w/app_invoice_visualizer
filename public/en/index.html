@@ -27,32 +27,47 @@
       <p class="logo">KSeF<span>Viewer</span></p>
       <nav aria-label="Page sections">
         <a href="#how">How it works</a>
-        <a href="#faq">FAQ</a>
         <a href="#privacy">Privacy</a>
         <a href="#pro">Pro</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <a class="lang-switch" href="../" hreflang="pl" lang="pl">Polski</a>
+      <a class="pill brand head-cta" href="#tool">Open an invoice</a>
     </div>
   </header>
 
   <main>
-    <section class="hero wrap">
-      <h1>Read a Polish KSeF e-invoice in English</h1>
-      <p class="lead">Received an XML invoice from a Polish supplier? Open the KSeF structured invoice (FA(3) or FA(2)) and see it as a normal invoice – in English or with bilingual English/Polish labels. Print it, save it as PDF or export it to Excel.</p>
-      <p class="privacy-pill">🔒 The file is read only in your browser – it is never uploaded to any server.</p>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">FA(3) and FA(2) invoices · free</p>
+        <h1>Polish KSeF e&#8209;invoices.<br><span class="grad-text">Readable in English.</span></h1>
+        <p class="lead">Received an XML invoice from a Polish supplier? See it as a normal invoice – in English or with bilingual English/Polish labels. Print it, save it as PDF or export it to Excel. No account, nothing to install.</p>
+        <div class="hero-ctas">
+          <label class="pill primary" for="file-input">Choose an XML file</label>
+          <button type="button" class="pill ghost" data-sample="../przyklady/faktura-vat-fa3.xml">See an example</button>
+        </div>
+        <ul class="trust">
+          <li>The file never leaves your computer</li>
+          <li>KSeF verification QR code</li>
+          <li>Excel and CSV</li>
+          <li>English or bilingual</li>
+        </ul>
+      </div>
     </section>
 
     <section id="tool" class="wrap tool" aria-label="Invoice viewer">
-      <label id="dropzone" class="dropzone" for="file-input">
-        <input id="file-input" type="file" accept=".xml,application/xml,text/xml" multiple>
-        <span class="dz-icon" aria-hidden="true">📄</span>
-        <span class="dz-title">Drop the invoice XML file here</span>
-        <span class="dz-sub">or <u>click to choose</u> · you can load several files at once</span>
-      </label>
-      <p class="samples">No file at hand? Try a sample:
-        <button type="button" class="link" data-sample="../przyklady/faktura-vat-fa3.xml">VAT invoice</button> ·
-        <button type="button" class="link" data-sample="../przyklady/faktura-korygujaca-eur-fa3.xml">correction in EUR</button>
-      </p>
+      <div class="tool-card">
+        <label id="dropzone" class="dropzone" for="file-input">
+          <input id="file-input" type="file" accept=".xml,application/xml,text/xml" multiple>
+          <span class="dz-icon" aria-hidden="true">📄</span>
+          <span class="dz-title">Drop the invoice XML file here</span>
+          <span class="dz-sub">or <u>click to choose</u> · you can load several files at once</span>
+        </label>
+        <p class="samples">No file at hand? Try a sample:
+          <button type="button" class="link" data-sample="../przyklady/faktura-vat-fa3.xml">VAT invoice</button> ·
+          <button type="button" class="link" data-sample="../przyklady/faktura-korygujaca-eur-fa3.xml">correction in EUR</button>
+        </p>
+      </div>
 
       <div id="results-toolbar" class="results-toolbar" hidden>
         <span id="results-count"></span>
@@ -76,90 +91,129 @@
     <!-- Ad slot (below the tool). Insert the AdSense unit here once the site is approved. -->
     <div class="ad-slot wrap" aria-hidden="true"></div>
 
-    <section id="pro" class="wrap content pro" aria-labelledby="pro-title">
-      <p class="pro-badge">Coming soon</p>
-      <h2 id="pro-title">KSeF Viewer Pro – for businesses and accountants</h2>
-      <p>The basic viewer stays free. We are preparing a paid version for people who handle dozens or hundreds of invoices. Tick what would help you – we will build the most requested features first.</p>
-      <form id="waitlist-form" class="waitlist" action="/api/waitlist" method="post" novalidate>
-        <fieldset>
-          <legend>What would be useful to you?</legend>
-          <label><input type="checkbox" name="interests" value="bulk"> Loading a whole folder or ZIP archive of invoices</label>
-          <label><input type="checkbox" name="interests" value="presets"> Exports ready to import into accounting software</label>
-          <label><input type="checkbox" name="interests" value="pdf"> Batch PDF – one file, or a ZIP with names like TaxID_date_number.pdf</label>
-          <label><input type="checkbox" name="interests" value="search"> Search, filters and summaries (e.g. VAT by supplier)</label>
-          <label><input type="checkbox" name="interests" value="api"> Automatic invoice download from KSeF</label>
-          <label><input type="checkbox" name="interests" value="multi"> Multiple clients and your own logo on printouts (accounting firms)</label>
-        </fieldset>
-        <fieldset class="waitlist-row">
-          <label>You are
-            <select name="role">
-              <option value="firma">A business / sole trader</option>
-              <option value="biuro">An accountant / accounting firm</option>
-              <option value="inne">Other</option>
-            </select>
-          </label>
-          <label>E-mail
-            <input type="email" name="email" required autocomplete="email" maxlength="254" placeholder="you@company.com">
-          </label>
-          <label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-        </fieldset>
-        <label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>I agree that my e-mail address is stored and that I receive one message when Pro launches. You can withdraw consent at any time – see the <a href="privacy/#waitlist">privacy policy</a>.</span></label>
-        <label class="consent"><input type="checkbox" name="interview" value="yes"> <span>(optional) You may ask me for a short call about how I work with KSeF invoices.</span></label>
-        <p><button type="submit" class="btn">Join the waitlist</button></p>
-        <p id="waitlist-status" class="waitlist-status" role="status" aria-live="polite"></p>
-      </form>
+    <section id="features" class="wrap section" aria-labelledby="f-title">
+      <div class="section-head">
+        <p class="kicker">Features</p>
+        <h2 id="f-title">Everything you need for KSeF invoices</h2>
+        <p>No account, no install, no uploads.</p>
+      </div>
+      <div class="features">
+          <article class="feature"><span class="f-icon violet" aria-hidden="true">🔒</span><h3>Private by design</h3><p>The invoice is read in your browser. Nothing is ever uploaded to a server.</p></article>
+          <article class="feature"><span class="f-icon cyan" aria-hidden="true">▦</span><h3>KSeF QR code</h3><p>The verification code (Code I) per the Ministry of Finance spec, with the KSeF number.</p></article>
+          <article class="feature"><span class="f-icon green" aria-hidden="true">📊</span><h3>Excel and CSV</h3><p>Many invoices at once: an invoices sheet and a line-items sheet, ready for your books.</p></article>
+          <article class="feature"><span class="f-icon amber" aria-hidden="true">🌍</span><h3>In English</h3><p>English or bilingual English/Polish labels – the invoice data stays as issued.</p></article>
+      </div>
     </section>
 
-    <section id="how" class="wrap content">
-      <h2>How it works</h2>
+    <section id="how" class="wrap section" aria-labelledby="s-title">
+      <div class="section-head">
+        <p class="kicker">How it works</p>
+        <h2 id="s-title">Four steps. Nothing to install.</h2>
+      </div>
       <ol class="steps">
-        <li><strong>Get the XML file</strong> – your Polish supplier can send it by e-mail, or you can download it from KSeF (Poland's National e-Invoice System).</li>
-        <li><strong>Drop the file</strong> above. The viewer reads the seller, buyer, line items, VAT rates, annotations and payment details.</li>
-        <li><strong>Choose the language</strong> – English, bilingual English + Polish, or the Polish original. Only labels are translated; the invoice data stays exactly as issued.</li>
-        <li><strong>Print, save as PDF or export</strong> several invoices at once to Excel or CSV for your accounts payable team.</li>
+          <li><strong>Get the XML file</strong> – your Polish supplier can send it by e-mail, or you can download it from KSeF (Poland's National e-Invoice System).</li>
+          <li><strong>Drop the file</strong> above. The viewer reads the seller, buyer, line items, VAT rates, annotations and payment details.</li>
+          <li><strong>Choose the language</strong> – English, bilingual English + Polish, or the Polish original. Only labels are translated; the invoice data stays exactly as issued.</li>
+          <li><strong>Print, save as PDF or export</strong> several invoices at once to Excel or CSV for your accounts payable team.</li>
       </ol>
     </section>
 
-    <section id="faq" class="wrap content">
-      <h2>Frequently asked questions</h2>
-      <details>
-        <summary>What is KSeF?</summary>
-        <p>KSeF (Krajowy System e-Faktur) is Poland's mandatory national e-invoicing system. Since 2026 Polish companies issue VAT invoices as structured XML files in the FA(3) format. Buyers outside Poland often receive these files, or a printout, instead of a classic PDF invoice.</p>
-      </details>
-      <details>
-        <summary>How do I open a KSeF XML invoice?</summary>
-        <p>A web browser shows the XML file only as code. Load it in this viewer and you get a readable invoice with a line-item table, a VAT summary and payment details including the bank account.</p>
-      </details>
-      <details>
-        <summary>Is my invoice uploaded anywhere?</summary>
-        <p>No. The file is processed by JavaScript directly in your browser. There is no server that receives files – you can even disconnect from the internet after the page has loaded.</p>
-      </details>
-      <details>
-        <summary>What do the Polish VAT terms mean?</summary>
-        <p>Common ones: <em>NIP</em> – Polish tax ID; <em>WDT</em> – intra-EU supply of goods (0% VAT); <em>zw.</em> – VAT-exempt; <em>o.o.</em> / <em>odwrotne obciążenie</em> – reverse charge; <em>MPP</em> – split payment mechanism; <em>faktura korygująca</em> – corrective invoice (credit/debit note).</p>
-      </details>
-      <details>
-        <summary>What is the QR code on the invoice?</summary>
-        <p>Poland requires a verification QR code (Code I) on invoices handed over outside KSeF, for example to foreign buyers. It links to the official KSeF page where you can check that the invoice exists. The code is built from the seller's tax ID, the issue date and the SHA-256 hash of the XML file, so it is valid only for the exact file submitted to KSeF. The KSeF number is printed under the code, or "OFFLINE" if it is not known.</p>
-      </details>
-      <details>
-        <summary>Is the printout an official document?</summary>
-        <p>No. It is a visualisation of the XML data. The invoice stored in KSeF is the legally binding version.</p>
-      </details>
-      <details>
-        <summary>How do I export invoices to Excel?</summary>
-        <p>Load several XML files and click "Excel (.xlsx)". You get an "Invoices" sheet (one row per invoice: number, dates, tax IDs, net, VAT, gross, due date, bank account, verification link) and an "Items" sheet (all line items). In English mode the CSV files use a comma separator and a decimal point.</p>
-      </details>
+    <section id="privacy" class="wrap section" aria-labelledby="p-title">
+      <div class="band">
+        <div>
+          <p class="kicker">Privacy</p>
+          <h2 id="p-title">Your invoices stay with you.</h2>
+          <p>Invoices are processed only locally, in your browser's memory, and disappear when you close the tab. We do not store or transmit them. Try it: once the page has loaded, disconnect from the internet – the viewer keeps working.</p>
+        </div>
+        <div class="band-stats">
+            <div class="stat"><b>0 files</b><span>uploaded to a server</span></div>
+            <div class="stat"><b>0 accounts</b><span>no sign-up, no login</span></div>
+            <div class="stat"><b>100% local</b><span>viewing, PDF, Excel and CSV</span></div>
+        </div>
+      </div>
     </section>
 
-    <section id="privacy" class="wrap content">
-      <h2>Privacy</h2>
-      <p>Invoices are processed only locally, in your browser's memory, and disappear when you close the tab. We do not store or transmit them.</p>
+    <section id="pro" class="wrap section" aria-labelledby="pro-title">
+      <div class="pro">
+        <div class="pro-grid">
+          <div class="pro-intro">
+            <p class="pro-badge">Coming soon</p>
+            <h2 id="pro-title">KSeF Viewer Pro – for businesses and accountants</h2>
+            <p>The basic viewer stays free. We are preparing a paid version for people who handle dozens or hundreds of invoices. Tick what would help you – we will build the most requested features first.</p>
+          </div>
+          <form id="waitlist-form" class="waitlist" action="/api/waitlist" method="post" novalidate>
+            <fieldset>
+              <legend>What would be useful to you?</legend>
+              <label><input type="checkbox" name="interests" value="bulk"> Loading a whole folder or ZIP archive of invoices</label>
+              <label><input type="checkbox" name="interests" value="presets"> Exports ready to import into accounting software</label>
+              <label><input type="checkbox" name="interests" value="pdf"> Batch PDF – one file, or a ZIP with names like TaxID_date_number.pdf</label>
+              <label><input type="checkbox" name="interests" value="search"> Search, filters and summaries (e.g. VAT by supplier)</label>
+              <label><input type="checkbox" name="interests" value="api"> Automatic invoice download from KSeF</label>
+              <label><input type="checkbox" name="interests" value="multi"> Multiple clients and your own logo on printouts (accounting firms)</label>
+            </fieldset>
+            <fieldset class="waitlist-row">
+              <label>You are
+                <select name="role">
+                  <option value="firma">A business / sole trader</option>
+                  <option value="biuro">An accountant / accounting firm</option>
+                  <option value="inne">Other</option>
+                </select>
+              </label>
+              <label>E-mail
+                <input type="email" name="email" required autocomplete="email" maxlength="254" placeholder="you@company.com">
+              </label>
+              <label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </fieldset>
+            <label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>I agree that my e-mail address is stored and that I receive one message when Pro launches. You can withdraw consent at any time – see the <a href="privacy/#waitlist">privacy policy</a>.</span></label>
+            <label class="consent"><input type="checkbox" name="interview" value="yes"> <span>(optional) You may ask me for a short call about how I work with KSeF invoices.</span></label>
+            <p><button type="submit" class="pill brand">Join the waitlist</button></p>
+            <p id="waitlist-status" class="waitlist-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap section" aria-labelledby="q-title">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="q-title">Frequently asked questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What is KSeF?</summary>
+          <p>KSeF (Krajowy System e-Faktur) is Poland's mandatory national e-invoicing system. Since 2026 Polish companies issue VAT invoices as structured XML files in the FA(3) format. Buyers outside Poland often receive these files, or a printout, instead of a classic PDF invoice.</p>
+        </details>
+        <details>
+          <summary>How do I open a KSeF XML invoice?</summary>
+          <p>A web browser shows the XML file only as code. Load it in this viewer and you get a readable invoice with a line-item table, a VAT summary and payment details including the bank account.</p>
+        </details>
+        <details>
+          <summary>Is my invoice uploaded anywhere?</summary>
+          <p>No. The file is processed by JavaScript directly in your browser. There is no server that receives files – you can even disconnect from the internet after the page has loaded.</p>
+        </details>
+        <details>
+          <summary>What do the Polish VAT terms mean?</summary>
+          <p>Common ones: <em>NIP</em> – Polish tax ID; <em>WDT</em> – intra-EU supply of goods (0% VAT); <em>zw.</em> – VAT-exempt; <em>o.o.</em> / <em>odwrotne obciążenie</em> – reverse charge; <em>MPP</em> – split payment mechanism; <em>faktura korygująca</em> – corrective invoice (credit/debit note).</p>
+        </details>
+        <details>
+          <summary>What is the QR code on the invoice?</summary>
+          <p>Poland requires a verification QR code (Code I) on invoices handed over outside KSeF, for example to foreign buyers. It links to the official KSeF page where you can check that the invoice exists. The code is built from the seller's tax ID, the issue date and the SHA-256 hash of the XML file, so it is valid only for the exact file submitted to KSeF. The KSeF number is printed under the code, or "OFFLINE" if it is not known.</p>
+        </details>
+        <details>
+          <summary>Is the printout an official document?</summary>
+          <p>No. It is a visualisation of the XML data. The invoice stored in KSeF is the legally binding version.</p>
+        </details>
+        <details>
+          <summary>How do I export invoices to Excel?</summary>
+          <p>Load several XML files and click "Excel (.xlsx)". You get an "Invoices" sheet (one row per invoice: number, dates, tax IDs, net, VAT, gross, due date, bank account, verification link) and an "Items" sheet (all line items). In English mode the CSV files use a comma separator and a decimal point.</p>
+        </details>
+      </div>
     </section>
   </main>
 
   <footer class="site-foot">
     <div class="wrap">
+      <p class="logo">KSeF<span>Viewer</span></p>
       <p>Independent tool – not affiliated with the Polish Ministry of Finance or the National Revenue Administration (KAS). For information purposes only.</p>
       <p><a href="privacy/">Privacy policy</a> · <a href="../" hreflang="pl" lang="pl">Wersja polska</a></p>
     </div>
