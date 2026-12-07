@@ -21,7 +21,7 @@ The file never leaves the user's device.
 
 ## Project structure
 ```
-public/                     everything that is deployed (Cloudflare Pages output directory)
+public/                     everything that is served as static assets
   index.html                Polish page + SEO content
   en/index.html             English page
   polityka-prywatnosci/     privacy policy (PL)    en/privacy/   privacy policy (EN)
@@ -34,6 +34,8 @@ public/                     everything that is deployed (Cloudflare Pages output
   js/export.js              XLSX / CSV writers (InvoiceExport module)
   js/app.js                 UI: file loading, drag & drop, printing, exports, language switch
   przyklady/                fictional sample invoices
+src/worker.js, waitlist.js  Worker code for /api/* (Pro waitlist -> KV)
+wrangler.jsonc              Worker name, static assets, KV binding
 scripts/set-site-url.py     change the public address everywhere (canonical, hreflang, sitemap, robots)
 ```
 
@@ -46,27 +48,32 @@ python -m http.server 5500 --bind 127.0.0.1 --directory public
 
 Then open http://localhost:5500.
 
-## Deploy (Cloudflare Pages)
-Connected to this GitHub repo; every push to `main` is deployed automatically.
-- Framework preset: None · Build command: (empty) · Build output directory: `public`
-- Current address: https://podglad-ksef.pages.dev (if Cloudflare assigns a different one, or when a
-  custom domain is added, run `python scripts/set-site-url.py https://new-address` and push)
-- Before adding AdSense: fill in the privacy policies (placeholders in brackets), add a consent banner
-  (TCF-compliant CMP) and allow Google's ad domains in the CSP (`_headers` and the `<meta>` tags).
+## Deploy (Cloudflare Workers + static assets)
+The GitHub repo is connected to a Cloudflare Worker (Workers Builds); every push to `main` runs
+`npx wrangler deploy` with [wrangler.jsonc](wrangler.jsonc):
+- `public/` is served as static assets (`_headers` and `404.html` are honoured).
+- Only `/api/*` runs code: [src/worker.js](src/worker.js) → [src/waitlist.js](src/waitlist.js).
+- `name` in `wrangler.jsonc` must match the Worker's name in the dashboard.
+- Site address: after a change (workers.dev or a custom domain), run
+  `python scripts/set-site-url.py https://new-address` and push, so canonical, hreflang and sitemap are right.
+- Before adding AdSense: add a consent banner (TCF-compliant CMP) and allow Google's ad domains in the CSP
+  (`_headers` and the `<meta>` tags).
 
-## Pro waitlist and analytics (one-time dashboard setup)
-The "Pro – coming soon" section (`#pro` on both pages) posts to `/api/waitlist`, a Cloudflare Pages Function in
-`functions/api/waitlist.js` (the `functions/` folder sits next to `public/`, not inside it). Sign-ups are stored in
-Workers KV under `signup:<email>`; no IP addresses are kept.
-1. **KV:** Workers & Pages → KV → create namespace `ksef-waitlist`. Pages project → Settings → Bindings → add a
-   KV namespace binding named `WAITLIST` (Production and Preview). Redeploy. Without it the form answers "try again later".
-2. **Analytics:** Pages project → Metrics → enable Web Analytics (cookieless, injected automatically; the CSP already
-   allows `static.cloudflareinsights.com` and `cloudflareinsights.com`).
-3. **Privacy policies:** fill in the controller name and contact e-mail placeholders *before* collecting sign-ups –
+## Pro waitlist and analytics
+The "Pro – coming soon" section (`#pro` on both pages) posts to `/api/waitlist`. Sign-ups are stored in Workers KV
+(binding `WAITLIST`) under `signup:<email>`; no IP addresses are kept.
+1. **Privacy policies:** fill in the controller name and contact e-mail placeholders *before* collecting sign-ups –
    people withdraw consent by writing to that address.
+2. **KV:** Workers & Pages → KV → create namespace `ksef-waitlist`, put its ID in `wrangler.jsonc`, push.
+   (Bindings are declared in the config file; the dashboard does not allow adding them to an assets-only Worker.)
+3. **Analytics:** Cloudflare Web Analytics (cookieless). For a `*.workers.dev` address add the site manually under
+   Analytics & Logs → Web Analytics and paste the beacon `<script>` tag before `</body>` on the pages; on a custom
+   domain proxied by Cloudflare it can be injected automatically. The CSP already allows
+   `static.cloudflareinsights.com` and `cloudflareinsights.com`.
 4. **Reading sign-ups:** KV namespace → "KV Pairs" in the dashboard, or `npx wrangler kv key list --namespace-id <id>`.
 
-The local `python -m http.server` preview has no Functions, so the form shows the error message there.
+The local `python -m http.server` preview has no Worker, so the form shows its error message there
+(`npx wrangler dev` runs the real thing if Node.js is installed).
 
 ## Roadmap
 - English version of the page

@@ -1,0 +1,19 @@
+// Cloudflare Workers config. Every push to main is built by Workers Builds and deployed with `npx wrangler deploy`.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Must be exactly the Worker's name shown in the Cloudflare dashboard (Workers & Pages).
+  "name": "podgladksef",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    // Workers & Pages -> KV -> namespace "ksef-waitlist" -> copy its ID here.
+    { "binding": "WAITLIST", "id": "8d534540b3a147abb127cb6b0bdaa5cc" }
+  ],
+  "observability": { "enabled": true }
+}

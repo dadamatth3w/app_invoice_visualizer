@@ -1,4 +1,4 @@
-# Cloudflare Pages response headers (https://developers.cloudflare.com/pages/configuration/headers/)
+# Response headers for Workers static assets (https://developers.cloudflare.com/workers/static-assets/headers/)
 # Keep the Content-Security-Policy in sync with the <meta> tags in the HTML pages.
 # When adding AdSense, allow Google's ad domains in script-src, img-src, frame-src and connect-src.
 

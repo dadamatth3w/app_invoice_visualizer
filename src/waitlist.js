@@ -1,7 +1,4 @@
-// Cloudflare Pages Function: POST /api/waitlist – stores a "Pro" waitlist sign-up in Workers KV.
-//
-// Setup (Cloudflare dashboard): Workers & Pages -> KV -> create a namespace (e.g. "ksef-waitlist"),
-// then Pages project -> Settings -> Bindings -> add KV namespace binding named WAITLIST. Redeploy.
+// POST /api/waitlist – stores a "Pro" waitlist sign-up in Workers KV (binding WAITLIST, see wrangler.jsonc).
 //
 // Stored per sign-up (key "signup:<email>"): email, role, interests, opt-in to a short call, page language, consent text
 // version and time. No IP address, no invoice data. Re-submitting the same e-mail overwrites the entry.
@@ -19,7 +16,8 @@ function json(status, body) {
   });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function handleWaitlist(request, env) {
+  if (request.method !== 'POST') return json(405, { ok: false, error: 'method' });
   if (!env.WAITLIST) return json(503, { ok: false, error: 'not-configured' });
 
   const type = request.headers.get('Content-Type') || '';
@@ -54,8 +52,4 @@ export async function onRequestPost({ request, env }) {
     email, role, interests, interview, lang, consent: CONSENT_VERSION, at: new Date().toISOString(),
   }));
   return json(200, { ok: true });
-}
-
-export function onRequest() {
-  return json(405, { ok: false, error: 'method' });
 }

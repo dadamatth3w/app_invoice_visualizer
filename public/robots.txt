@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /przyklady/
 
-Sitemap: https://podglad-ksef.pages.dev/sitemap.xml
+Sitemap: https://podgladksef.matti12141.workers.dev/sitemap.xml
