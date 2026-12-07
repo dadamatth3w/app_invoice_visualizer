@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Strict CSP: no external scripts. Loosen script-src/frame-src/img-src when adding AdSense. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <!-- Strict CSP: only own scripts + Cloudflare Web Analytics (cookieless). Loosen script-src/frame-src/img-src when adding AdSense. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>KSeF Invoice Viewer – Open Polish E-Invoice XML in English | Free FA(3) Viewer</title>
   <meta name="description" content="Free viewer for Polish KSeF e-invoices. Open an FA(3) or FA(2) XML file, read it in English or bilingual English/Polish, save it as PDF and export to Excel. The file never leaves your computer.">
   <link rel="canonical" href="https://podglad-ksef.pages.dev/en/">
@@ -29,6 +29,7 @@
         <a href="#how">How it works</a>
         <a href="#faq">FAQ</a>
         <a href="#privacy">Privacy</a>
+        <a href="#pro">Pro</a>
       </nav>
       <a class="lang-switch" href="../" hreflang="pl" lang="pl">Polski</a>
     </div>
@@ -74,6 +75,40 @@
 
     <!-- Ad slot (below the tool). Insert the AdSense unit here once the site is approved. -->
     <div class="ad-slot wrap" aria-hidden="true"></div>
+
+    <section id="pro" class="wrap content pro" aria-labelledby="pro-title">
+      <p class="pro-badge">Coming soon</p>
+      <h2 id="pro-title">KSeF Viewer Pro – for businesses and accountants</h2>
+      <p>The basic viewer stays free. We are preparing a paid version for people who handle dozens or hundreds of invoices. Tick what would help you – we will build the most requested features first.</p>
+      <form id="waitlist-form" class="waitlist" action="/api/waitlist" method="post" novalidate>
+        <fieldset>
+          <legend>What would be useful to you?</legend>
+          <label><input type="checkbox" name="interests" value="bulk"> Loading a whole folder or ZIP archive of invoices</label>
+          <label><input type="checkbox" name="interests" value="presets"> Exports ready to import into accounting software</label>
+          <label><input type="checkbox" name="interests" value="pdf"> Batch PDF – one file, or a ZIP with names like TaxID_date_number.pdf</label>
+          <label><input type="checkbox" name="interests" value="search"> Search, filters and summaries (e.g. VAT by supplier)</label>
+          <label><input type="checkbox" name="interests" value="api"> Automatic invoice download from KSeF</label>
+          <label><input type="checkbox" name="interests" value="multi"> Multiple clients and your own logo on printouts (accounting firms)</label>
+        </fieldset>
+        <fieldset class="waitlist-row">
+          <label>You are
+            <select name="role">
+              <option value="firma">A business / sole trader</option>
+              <option value="biuro">An accountant / accounting firm</option>
+              <option value="inne">Other</option>
+            </select>
+          </label>
+          <label>E-mail
+            <input type="email" name="email" required autocomplete="email" maxlength="254" placeholder="you@company.com">
+          </label>
+          <label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </fieldset>
+        <label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>I agree that my e-mail address is stored and that I receive one message when Pro launches. You can withdraw consent at any time – see the <a href="privacy/#waitlist">privacy policy</a>.</span></label>
+        <label class="consent"><input type="checkbox" name="interview" value="yes"> <span>(optional) You may ask me for a short call about how I work with KSeF invoices.</span></label>
+        <p><button type="submit" class="btn">Join the waitlist</button></p>
+        <p id="waitlist-status" class="waitlist-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
 
     <section id="how" class="wrap content">
       <h2>How it works</h2>
@@ -135,5 +170,6 @@
   <script src="../js/invoice.js"></script>
   <script src="../js/export.js"></script>
   <script src="../js/app.js"></script>
+  <script src="../js/waitlist.js"></script>
 </body>
 </html>

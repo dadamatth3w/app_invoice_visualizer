@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Polityka prywatności – Podgląd faktury KSeF</title>
   <meta name="description" content="Polityka prywatności serwisu Podgląd faktury KSeF. Pliki faktur są przetwarzane wyłącznie w Twojej przeglądarce.">
   <link rel="canonical" href="https://podglad-ksef.pages.dev/polityka-prywatnosci/">
@@ -42,18 +42,35 @@
       Dane mogą być przetwarzane poza Europejskim Obszarem Gospodarczym na podstawie standardowych klauzul umownych.
       Szczegóły: <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">polityka prywatności Cloudflare</a>.</p>
 
-    <h2>4. Pliki cookies i pamięć przeglądarki</h2>
+    <h2>4. Lista oczekujących na wersję Pro</h2>
+    <p id="lista">Jeśli zapiszesz się na listę oczekujących, przechowujemy: adres e-mail, wybraną rolę (firma, biuro
+      rachunkowe, inne), zaznaczone funkcje, informację, czy zgadzasz się na krótką rozmowę, język strony oraz datę zapisu.
+      Nie zapisujemy adresu IP ani żadnych danych z faktur.</p>
+    <p>Cel: jednorazowa informacja o uruchomieniu wersji Pro, a jeśli zaznaczysz tę opcję – prośba o krótką rozmowę
+      o Twoich potrzebach. Podstawa prawna: Twoja zgoda (art. 6 ust. 1 lit. a RODO). Zgodę możesz wycofać w każdej chwili,
+      pisząc na adres podany w punkcie 1 – usuniemy wtedy Twój wpis. Wycofanie zgody nie wpływa na zgodność z prawem
+      wcześniejszego przetwarzania.</p>
+    <p>Dane są przechowywane w usłudze Cloudflare Workers KV (Cloudflare, Inc.) do czasu uruchomienia wersji Pro
+      i wysłania informacji, nie dłużej jednak niż 12 miesięcy od zapisu, albo do wycofania zgody. Nie przekazujemy ich
+      innym podmiotom w celach marketingowych.</p>
+
+    <h2>5. Statystyki odwiedzin</h2>
+    <p>Korzystamy z Cloudflare Web Analytics, aby wiedzieć, ile osób odwiedza stronę i skąd trafiają. Narzędzie nie używa
+      plików cookies ani nie tworzy profili użytkowników – zbiera zagregowane dane (np. liczba odsłon, strona odsyłająca,
+      kraj, typ przeglądarki). Podstawa prawna: prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).</p>
+
+    <h2>6. Pliki cookies i pamięć przeglądarki</h2>
     <p>Serwis nie używa obecnie plików cookies. W pamięci przeglądarki (localStorage) zapisywany jest tylko wybrany
       język faktury – nie są to dane osobowe i możesz je usunąć, czyszcząc dane witryny w przeglądarce.</p>
     <!-- UZUPEŁNIJ przed dodaniem reklam: opis Google AdSense, plików cookies reklamowych, partnerów reklamowych
          i baneru zgody (CMP zgodny z TCF). Bez tego nie włączaj reklam dla użytkowników z UE. -->
 
-    <h2>5. Twoje prawa</h2>
+    <h2>7. Twoje prawa</h2>
     <p>Masz prawo do dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, sprzeciwu
-      oraz wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl). Ponieważ nie przechowujemy
-      plików faktur ani kont użytkowników, zwykle nie posiadamy danych, które mogłyby Cię zidentyfikować.</p>
+      oraz wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl). Nie przechowujemy plików
+      faktur ani kont użytkowników – jedyne dane osobowe, jakie możemy mieć, to wpis na liście oczekujących (punkt 4).</p>
 
-    <h2>6. Zmiany</h2>
+    <h2>8. Zmiany</h2>
     <p>Polityka może zostać zaktualizowana, np. po dodaniu reklam. Aktualna wersja jest zawsze dostępna na tej stronie.</p>
 
     <p><a href="/">← Wróć do podglądu faktur</a></p>

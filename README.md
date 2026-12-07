@@ -54,6 +54,20 @@ Connected to this GitHub repo; every push to `main` is deployed automatically.
 - Before adding AdSense: fill in the privacy policies (placeholders in brackets), add a consent banner
   (TCF-compliant CMP) and allow Google's ad domains in the CSP (`_headers` and the `<meta>` tags).
 
+## Pro waitlist and analytics (one-time dashboard setup)
+The "Pro – coming soon" section (`#pro` on both pages) posts to `/api/waitlist`, a Cloudflare Pages Function in
+`functions/api/waitlist.js` (the `functions/` folder sits next to `public/`, not inside it). Sign-ups are stored in
+Workers KV under `signup:<email>`; no IP addresses are kept.
+1. **KV:** Workers & Pages → KV → create namespace `ksef-waitlist`. Pages project → Settings → Bindings → add a
+   KV namespace binding named `WAITLIST` (Production and Preview). Redeploy. Without it the form answers "try again later".
+2. **Analytics:** Pages project → Metrics → enable Web Analytics (cookieless, injected automatically; the CSP already
+   allows `static.cloudflareinsights.com` and `cloudflareinsights.com`).
+3. **Privacy policies:** fill in the controller name and contact e-mail placeholders *before* collecting sign-ups –
+   people withdraw consent by writing to that address.
+4. **Reading sign-ups:** KV namespace → "KV Pairs" in the dashboard, or `npx wrangler kv key list --namespace-id <id>`.
+
+The local `python -m http.server` preview has no Functions, so the form shows the error message there.
+
 ## Roadmap
 - English version of the page
 - Other e-invoice formats (Factur-X, Peppol UBL, XRechnung)

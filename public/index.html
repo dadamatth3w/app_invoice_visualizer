@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Strict CSP: no external scripts. Loosen script-src/frame-src/img-src when adding AdSense. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <!-- Strict CSP: only own scripts + Cloudflare Web Analytics (cookieless). Loosen script-src/frame-src/img-src when adding AdSense. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Podgląd faktury KSeF – otwórz plik XML online, bez wysyłania | Darmowa przeglądarka FA(3)</title>
   <meta name="description" content="Darmowy podgląd faktur KSeF. Otwórz plik XML (FA(3) i FA(2)), zobacz fakturę w czytelnej formie i zapisz ją jako PDF. Plik nie opuszcza Twojego komputera.">
   <link rel="canonical" href="https://podglad-ksef.pages.dev/">
@@ -29,6 +29,7 @@
         <a href="#jak">Jak to działa</a>
         <a href="#faq">Pytania</a>
         <a href="#prywatnosc">Prywatność</a>
+        <a href="#pro">Pro</a>
       </nav>
       <a class="lang-switch" href="en/" hreflang="en" lang="en">English</a>
     </div>
@@ -74,6 +75,40 @@
 
     <!-- Ad slot (below the tool). Insert the AdSense unit here once the site is approved. -->
     <div class="ad-slot wrap" aria-hidden="true"></div>
+
+    <section id="pro" class="wrap content pro" aria-labelledby="pro-title">
+      <p class="pro-badge">Wkrótce</p>
+      <h2 id="pro-title">Podgląd KSeF Pro – dla firm i biur rachunkowych</h2>
+      <p>Podstawowy podgląd zostaje darmowy. Przygotowujemy płatną wersję dla osób, które pracują z dziesiątkami lub setkami faktur. Zaznacz, co by Ci się przydało – zbudujemy najpierw to, czego potrzebujecie najbardziej.</p>
+      <form id="waitlist-form" class="waitlist" action="/api/waitlist" method="post" novalidate>
+        <fieldset>
+          <legend>Co byłoby dla Ciebie przydatne?</legend>
+          <label><input type="checkbox" name="interests" value="bulk"> Wczytywanie całego folderu lub archiwum ZIP z fakturami</label>
+          <label><input type="checkbox" name="interests" value="presets"> Eksport gotowy do importu w programie księgowym (Optima, Symfonia, enova, wFirma…)</label>
+          <label><input type="checkbox" name="interests" value="pdf"> Hurtowy PDF – jeden plik albo ZIP z nazwami typu NIP_data_numer.pdf</label>
+          <label><input type="checkbox" name="interests" value="search"> Wyszukiwanie, filtry i podsumowania (np. VAT wg kontrahenta)</label>
+          <label><input type="checkbox" name="interests" value="api"> Automatyczne pobieranie faktur z KSeF</label>
+          <label><input type="checkbox" name="interests" value="multi"> Obsługa wielu klientów i własne logo na wydrukach (biura rachunkowe)</label>
+        </fieldset>
+        <fieldset class="waitlist-row">
+          <label>Kim jesteś?
+            <select name="role">
+              <option value="firma">Firma / JDG</option>
+              <option value="biuro">Biuro rachunkowe / księgowa(y)</option>
+              <option value="inne">Inne</option>
+            </select>
+          </label>
+          <label>E-mail
+            <input type="email" name="email" required autocomplete="email" maxlength="254" placeholder="ty@firma.pl">
+          </label>
+          <label class="hp" aria-hidden="true">Strona www <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </fieldset>
+        <label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>Zgadzam się na zapisanie mojego adresu e-mail i jednorazową wiadomość o starcie wersji Pro. Zgodę możesz wycofać w każdej chwili – szczegóły w <a href="polityka-prywatnosci/#lista">polityce prywatności</a>.</span></label>
+        <label class="consent"><input type="checkbox" name="interview" value="yes"> <span>(opcjonalnie) Możecie mnie poprosić o krótką rozmowę o tym, jak pracuję z fakturami KSeF.</span></label>
+        <p><button type="submit" class="btn">Zapisz mnie na listę</button></p>
+        <p id="waitlist-status" class="waitlist-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
 
     <section id="jak" class="wrap content">
       <h2>Jak to działa</h2>
@@ -143,5 +178,6 @@
   <script src="js/invoice.js"></script>
   <script src="js/export.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/waitlist.js"></script>
 </body>
 </html>

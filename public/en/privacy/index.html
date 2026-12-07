@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Privacy policy – KSeF Invoice Viewer</title>
   <meta name="description" content="Privacy policy of the KSeF Invoice Viewer. Invoice files are processed only in your browser.">
   <link rel="canonical" href="https://podglad-ksef.pages.dev/en/privacy/">
@@ -41,18 +41,34 @@
       attacks (legitimate interest, Art. 6(1)(f) GDPR). Data may be processed outside the European Economic Area under
       standard contractual clauses. Details: <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">Cloudflare privacy policy</a>.</p>
 
-    <h2>4. Cookies and browser storage</h2>
+    <h2>4. Pro waitlist</h2>
+    <p id="waitlist">If you join the waitlist, we store your e-mail address, the role you chose (business, accountant,
+      other), the features you ticked, whether you agreed to a short call, the page language and the sign-up date.
+      We do not store your IP address or any invoice data.</p>
+    <p>Purpose: a one-off message when the Pro version launches and, if you ticked that option, a request for a short
+      call about your needs. Legal basis: your consent (Art. 6(1)(a) GDPR). You can withdraw consent at any time by
+      writing to the address in section 1 – we will then delete your entry. Withdrawal does not affect the lawfulness of
+      earlier processing.</p>
+    <p>The data is stored in Cloudflare Workers KV (Cloudflare, Inc.) until Pro launches and the message is sent, but no
+      longer than 12 months after sign-up, or until you withdraw consent. We do not share it with anyone for marketing.</p>
+
+    <h2>5. Visit statistics</h2>
+    <p>We use Cloudflare Web Analytics to know how many people visit the site and where they come from. It uses no cookies
+      and builds no user profiles – it collects aggregated data (e.g. page views, referring page, country, browser type).
+      Legal basis: legitimate interest (Art. 6(1)(f) GDPR).</p>
+
+    <h2>6. Cookies and browser storage</h2>
     <p>The site currently uses no cookies. Only your chosen invoice language is saved in browser storage (localStorage);
       it is not personal data and you can remove it by clearing the site data in your browser.</p>
     <!-- FILL IN before adding ads: Google AdSense, advertising cookies, ad partners and the consent banner
          (TCF-compliant CMP). Do not enable ads for EU visitors without it. -->
 
-    <h2>5. Your rights</h2>
+    <h2>7. Your rights</h2>
     <p>You have the right to access, rectify and erase your data, to restrict or object to processing, and to lodge a
       complaint with a supervisory authority (in Poland: the President of the Personal Data Protection Office, uodo.gov.pl).
-      As we store neither invoice files nor user accounts, we usually hold no data that could identify you.</p>
+      We store neither invoice files nor user accounts – the only personal data we may hold is a waitlist entry (section 4).</p>
 
-    <h2>6. Changes</h2>
+    <h2>8. Changes</h2>
     <p>This policy may be updated, for example when ads are added. The current version is always available on this page.</p>
 
     <p><a href="/en/">← Back to the invoice viewer</a></p>

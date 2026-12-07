@@ -174,3 +174,22 @@ details p { margin: 8px 0 2px; color: #333a43; }
   thead th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   @page { margin: 14mm; }
 }
+
+/* ---------- Pro teaser + waitlist ---------- */
+.pro { margin-top: 16px; padding: 20px 24px 12px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); }
+.pro h2 { margin-top: 4px; }
+.pro-badge { display: inline-block; margin: 0; padding: 2px 10px; border-radius: 999px; background: #fff0f2; color: var(--accent-ink); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.waitlist fieldset { border: 0; padding: 0; margin: 0 0 12px; display: flex; flex-direction: column; gap: 6px; }
+.waitlist legend { font-weight: 600; margin-bottom: 6px; }
+.waitlist label { display: flex; gap: 8px; align-items: flex-start; }
+.waitlist input[type="checkbox"] { margin-top: 4px; flex: none; }
+.waitlist-row { flex-direction: row !important; flex-wrap: wrap; gap: 12px !important; }
+.waitlist-row label { flex-direction: column; gap: 2px; font-size: 0.9rem; color: var(--muted); }
+.waitlist-row label:nth-child(2) { flex: 1 1 260px; }
+.waitlist select, .waitlist input[type="email"] { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
+.waitlist .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.waitlist .consent { font-size: 0.88rem; color: #333a43; margin-bottom: 8px; }
+.waitlist .btn { font-size: 1rem; padding: 8px 16px; }
+.waitlist-status { min-height: 1.4em; margin: 4px 0 8px; }
+.waitlist-status.ok { color: var(--ok); font-weight: 600; }
+.waitlist-status.error { color: var(--accent-ink); }
