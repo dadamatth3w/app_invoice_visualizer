@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- Link-preview image template (1200x630). Rendered by render-og.py; #pl or #en picks the language. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; background: #f4f5f2; color: #15172a;
+    font-family: "Segoe UI Variable Text", "Segoe UI", Arial, sans-serif;
+  }
+  .copy { position: absolute; left: 80px; top: 72px; width: 600px; }
+  .logo { display: flex; align-items: center; gap: 14px; font: 400 34px/1 "Palatino Linotype", Palatino, serif; }
+  .logo svg { width: 34px; height: 40px; }
+  h1 { margin: 64px 0 28px; font: 400 76px/1 "Palatino Linotype", Palatino, serif; letter-spacing: -0.03em; }
+  p { margin: 0; font-size: 26px; line-height: 1.4; color: #565a6e; max-width: 30ch; }
+  .sheet {
+    position: absolute; left: 760px; top: 70px; width: 380px; height: 520px; padding: 30px 28px; box-sizing: border-box;
+    background: #fff; border-radius: 8px; transform: rotate(4deg);
+    box-shadow: 0 2px 4px rgba(21,23,42,.05), 0 40px 80px -30px rgba(21,23,42,.45); font-size: 13px; line-height: 1.45;
+  }
+  .kind { color: #3b38c9; font-weight: 700; font-size: 12px; }
+  .no { font: 400 24px/1.1 "Palatino Linotype", Palatino, serif; margin: 2px 0 14px; }
+  .head { border-bottom: 2px solid #15172a; padding-bottom: 12px; }
+  .party { border: 1px solid #dcded8; border-radius: 6px; padding: 10px 12px; margin-top: 14px; }
+  .party small { display: block; color: #565a6e; font-size: 11px; }
+  .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #ebece8; }
+  .rows { margin-top: 14px; }
+  .total { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 22px; }
+  .total b { font: 400 26px/1 "Palatino Linotype", Palatino, serif; }
+  .qr { width: 84px; height: 84px; }
+  .qr rect { fill: #15172a; }
+  .chip {
+    position: absolute; left: 640px; top: 548px; padding: 14px 18px; border-radius: 12px; background: #0f1220; color: #d9dbf0;
+    font: 16px/1 Consolas, monospace; transform: rotate(-3deg); box-shadow: 0 30px 60px -20px rgba(0,0,0,.5);
+  }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="logo">
+      <svg viewBox="0 0 26 30"><path d="M1.5 1.5h15l8 8v19h-23z" fill="#fff" stroke="#15172a" stroke-width="1.5" stroke-linejoin="round"/><path d="M16.5 1.5v8h8z" fill="#3b38c9"/><path d="M6 14h14M6 18.5h14M6 23h8" stroke="#15172a" stroke-width="1.5"/></svg>
+      <span data-t="brand"></span>
+    </div>
+    <h1 data-t="title"></h1>
+    <p data-t="lead"></p>
+  </div>
+
+  <div class="sheet">
+    <div class="head"><div class="kind" data-t="kind"></div><div class="no">FV/2026/12/041</div><span data-t="date"></span></div>
+    <div class="party"><small data-t="seller"></small><b>Pracownia Glina sp. z o.o.</b></div>
+    <div class="party"><small data-t="buyer"></small><b data-t="buyerName"></b></div>
+    <div class="rows">
+      <div class="row"><span>Kubek ceramiczny 350 ml</span><b data-t="r1"></b></div>
+      <div class="row"><span>Talerz deserowy 20 cm</span><b data-t="r2"></b></div>
+    </div>
+    <div class="total"><svg class="qr"></svg><div><small data-t="due"></small><br><b data-t="sum"></b></div></div>
+  </div>
+  <div class="chip">FV_2026_12_041.xml</div>
+
+<script>
+  const T = {
+    pl: { brand: 'Podgląd KSeF', title: 'Zamień plik XML z KSeF w zwykłą fakturę.',
+          lead: 'Za darmo, bez konta. Plik zostaje na Twoim komputerze.',
+          kind: 'Faktura VAT', date: 'Data wystawienia: 04.12.2026', seller: 'Sprzedawca', buyer: 'Nabywca',
+          buyerName: 'Kawiarnia Pod Lipą', r1: '912,00', r2: '540,00', due: 'Do zapłaty', sum: '1 785,96 zł' },
+    en: { brand: 'KSeF Viewer', title: 'Polish e-invoices, readable in English.',
+          lead: 'Free, no account. The file never leaves your computer.',
+          kind: 'VAT invoice / Faktura VAT', date: 'Issue date: 04.12.2026', seller: 'Seller', buyer: 'Buyer',
+          buyerName: 'Linden Café Ltd', r1: '912.00', r2: '540.00', due: 'Amount due', sum: 'PLN 1,452.00' },
+  }[location.hash.slice(1)] || null;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = (T || {})[el.dataset.t] || ''; });
+
+  // decorative QR pattern, same generator as the site
+  const svg = document.querySelector('svg.qr'), n = 25; let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  svg.setAttribute('viewBox', `0 0 ${n} ${n}`);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    let on = null;
+    for (const [ox, oy] of [[0, 0], [n - 7, 0], [0, n - 7]]) {
+      if (x >= ox && x < ox + 7 && y >= oy && y < oy + 7) {
+        const dx = x - ox, dy = y - oy;
+        on = dx === 0 || dy === 0 || dx === 6 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4);
+      }
+    }
+    if (on === null) on = !((x < 8 && (y < 8 || y > n - 9)) || (x > n - 9 && y < 8)) && rnd() > 0.52;
+    if (on) {
+      const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', 1.02); r.setAttribute('height', 1.02);
+      svg.appendChild(r);
+    }
+  }
+</script>
+</body>
+</html>

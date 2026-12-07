@@ -10,11 +10,14 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
 
-# Files are not fingerprinted, so keep caching short: changes go live within an hour.
+# CSS and JS file names never change, so browsers must re-check them on every page load. An unchanged file costs a
+# tiny 304 response (Cloudflare sends an ETag); after a deploy every visitor gets the new HTML, CSS and JS together.
 /css/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=0, must-revalidate
 /js/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=0, must-revalidate
+/og/*
+  Cache-Control: public, max-age=86400
 /favicon.svg
   Cache-Control: public, max-age=86400
 

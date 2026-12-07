@@ -25,7 +25,7 @@ public/                     everything that is served as static assets
   index.html                Polish page + SEO content
   en/index.html             English page
   polityka-prywatnosci/     privacy policy (PL)    en/privacy/   privacy policy (EN)
-  404.html, favicon.svg, robots.txt, sitemap.xml
+  404.html, favicon.svg, robots.txt, sitemap.xml, og/ (link-preview images)
   _headers                  Cloudflare security + cache headers (keep CSP in sync with the <meta> tags)
   css/styles.css            design tokens (light + dark theme), page styles, print layout
   js/theme-init.js          sets the saved / system theme in <head> before first paint
@@ -39,6 +39,8 @@ public/                     everything that is served as static assets
 src/worker.js, waitlist.js  Worker code for /api/* (Pro waitlist -> KV)
 wrangler.jsonc              Worker name, static assets, KV binding
 scripts/set-site-url.py     change the public address everywhere (canonical, hreflang, sitemap, robots)
+scripts/og/                 link-preview images: og.html template + render-og.py -> public/og/og-pl.png, og-en.png
+                            (re-run `python scripts/og/render-og.py` after changing the headline)
 ```
 
 ## Run locally
