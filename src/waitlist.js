@@ -1,4 +1,4 @@
-// POST /api/waitlist – stores a "Pro" waitlist sign-up in Workers KV (binding WAITLIST, see wrangler.jsonc).
+// POST /api/waitlist - stores a "Pro" waitlist sign-up in Workers KV (binding WAITLIST, see wrangler.jsonc).
 //
 // Stored per sign-up (key "signup:<email>"): email, role, interests, opt-in to a short call, page language, consent text
 // version and time. No IP address, no invoice data. Re-submitting the same e-mail overwrites the entry.

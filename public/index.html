@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Strict CSP: only own scripts + Cloudflare Web Analytics (cookieless). Loosen script-src/frame-src/img-src when adding AdSense. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <title>Podgląd faktury KSeF – otwórz plik XML online, bez wysyłania | Darmowa przeglądarka FA(3)</title>
-  <meta name="description" content="Darmowy podgląd faktur KSeF. Otwórz plik XML (FA(3) i FA(2)), zobacz fakturę w czytelnej formie i zapisz ją jako PDF. Plik nie opuszcza Twojego komputera.">
+  <title>Podgląd faktury KSeF - otwórz plik XML online za darmo | FA(3) i FA(2)</title>
+  <meta name="description" content="Darmowy podgląd faktur z KSeF. Otwórz plik XML (FA(3) lub FA(2)), zobacz zwykłą fakturę i zapisz ją jako PDF. Plik zostaje na Twoim komputerze.">
   <meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1220" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://podgladksef.matti12141.workers.dev/">
@@ -15,8 +15,8 @@
   <link rel="alternate" hreflang="x-default" href="https://podgladksef.matti12141.workers.dev/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://podgladksef.matti12141.workers.dev/">
-  <meta property="og:title" content="Podgląd faktury KSeF – otwórz plik XML online">
-  <meta property="og:description" content="Darmowy podgląd faktur KSeF (FA(3)): czytelna faktura, kod QR, PDF i eksport do Excela. Plik nie opuszcza Twojego komputera.">
+  <meta property="og:title" content="Podgląd faktury KSeF - otwórz plik XML online">
+  <meta property="og:description" content="Darmowy podgląd faktur z KSeF: zwykła faktura z kodem QR, zapis do PDF i eksport do Excela. Plik zostaje na Twoim komputerze.">
   <meta property="og:locale" content="pl_PL">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script src="js/theme-init.js"></script>
@@ -27,7 +27,7 @@
 
   <header class="site-head">
     <div class="wrap head-row">
-      <a class="logo" href="./" aria-label="Podgląd KSeF – strona główna">
+      <a class="logo" href="./" aria-label="Podgląd KSeF, strona główna">
         <svg viewBox="0 0 26 30" aria-hidden="true"><path class="mark-page" d="M1.5 1.5h15l8 8v19h-23z" stroke-width="1.5" stroke-linejoin="round"/><path class="mark-fold" d="M16.5 1.5v8h8z"/><path class="mark-line" d="M6 14h14M6 18.5h14M6 23h8" stroke-width="1.5"/></svg>
         Podgląd KSeF
       </a>
@@ -55,18 +55,18 @@
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
-        <h1 id="hero-title">Faktura z KSeF, czytelna jak na papierze.</h1>
+        <h1 id="hero-title">Zamień plik XML z KSeF w zwykłą fakturę.</h1>
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="lead">Wczytaj plik XML faktury ustrukturyzowanej i zobacz zwykłą fakturę. Wydrukuj ją, zapisz jako PDF albo wyeksportuj do Excela – bez konta i bez instalowania czegokolwiek.</p>
+            <p class="lead">Wrzuć plik, a od razu zobaczysz fakturę w takiej postaci, jaką znasz z papieru. Możesz ją wydrukować, zapisać jako PDF albo wyeksportować do Excela. Bez zakładania konta i bez instalacji.</p>
             <div class="hero-ctas">
               <label class="cta solid" for="file-input">Wybierz plik XML</label>
-              <button type="button" class="cta line" data-sample="przyklady/faktura-vat-fa3.xml">Zobacz przykładową fakturę</button>
+              <button type="button" class="cta line" data-sample="przyklady/faktura-vat-fa3.xml">Zobacz przykład</button>
             </div>
             <ul class="hero-note">
-              <li>Plik nie opuszcza Twojego komputera</li>
-              <li>Struktury FA(3) i FA(2), z kodem QR weryfikacji KSeF</li>
-              <li>Po polsku, po angielsku albo dwujęzycznie</li>
+              <li>Plik zostaje na Twoim komputerze</li>
+              <li>Faktury FA(3) i FA(2) z kodem QR do weryfikacji w KSeF</li>
+              <li>Wersja polska, angielska albo dwujęzyczna</li>
             </ul>
           </div>
 
@@ -82,8 +82,8 @@
                 <div><small>Nabywca</small><b>Kawiarnia Pod Lipą</b><small>NIP 987-654-32-10</small></div>
               </div>
               <div class="doc-rows">
-                <span><em>Kubek ceramiczny 350 ml × 24</em><b>912,00</b></span>
-                <span><em>Talerz deserowy 20 cm × 12</em><b>540,00</b></span>
+                <span><em>Kubek ceramiczny 350 ml, 24 szt.</em><b>912,00</b></span>
+                <span><em>Talerz deserowy 20 cm, 12 szt.</em><b>540,00</b></span>
                 <span><em>VAT 23%</em><b>333,96</b></span>
               </div>
               <div class="doc-total"><svg class="qr"></svg><div><small>Do zapłaty</small><br><b>1 785,96 zł</b></div></div>
@@ -106,14 +106,14 @@
             <svg viewBox="0 0 72 88" fill="none"><path class="dz-page" d="M2 2h46l22 22v62H2z" stroke-width="2" stroke-linejoin="round"/><path class="dz-fold" d="M48 2l22 22H48z" stroke-width="2" stroke-linejoin="round"/><text class="dz-xml" x="12" y="62">XML</text></svg>
           </span>
           <span class="dz-text">
-            <span class="dz-title">Upuść tutaj plik XML faktury</span>
-            <span class="dz-sub">albo kliknij, aby go wybrać. Możesz wczytać kilka plików naraz.</span>
+            <span class="dz-title">Przeciągnij tu plik XML faktury</span>
+            <span class="dz-sub">albo kliknij i wybierz go z dysku. Możesz dodać kilka plików naraz.</span>
           </span>
           <span class="cta line dz-button" aria-hidden="true">Wybierz pliki</span>
         </label>
-        <p class="samples">Nie masz pliku pod ręką? Otwórz przykład:
+        <p class="samples">Nie masz pliku pod ręką? Sprawdź na przykładzie:
           <button type="button" class="link" data-sample="przyklady/faktura-vat-fa3.xml">faktura VAT</button> albo
-          <button type="button" class="link" data-sample="przyklady/faktura-korygujaca-eur-fa3.xml">korekta w EUR</button>
+          <button type="button" class="link" data-sample="przyklady/faktura-korygujaca-eur-fa3.xml">faktura korygująca w EUR</button>
         </p>
       </div>
 
@@ -128,9 +128,9 @@
         </label>
         <span class="spacer"></span>
         <button type="button" class="btn" data-export="xlsx" title="Arkusze: Faktury i Pozycje">Excel (.xlsx)</button>
-        <button type="button" class="btn ghost" data-export="csv" title="Jeden wiersz na fakturę">CSV – faktury</button>
-        <button type="button" class="btn ghost" data-export="csv-lines" title="Jeden wiersz na pozycję faktury">CSV – pozycje</button>
-        <button type="button" id="print-all" class="btn ghost" title="W oknie drukowania wybierz „Zapisz jako PDF”">Drukuj / PDF wszystkie</button>
+        <button type="button" class="btn ghost" data-export="csv" title="Jeden wiersz na fakturę">CSV (faktury)</button>
+        <button type="button" class="btn ghost" data-export="csv-lines" title="Jeden wiersz na pozycję faktury">CSV (pozycje)</button>
+        <button type="button" id="print-all" class="btn ghost" title="W oknie drukowania wybierz „Zapisz jako PDF”">Drukuj wszystkie / PDF</button>
         <button type="button" id="clear-all" class="btn ghost">Wyczyść</button>
       </div>
       <div id="results" class="results" aria-live="polite"></div>
@@ -143,17 +143,17 @@
       <div class="story-pin">
         <div class="wrap story-grid">
           <div>
-            <h2 id="story-title">Co dzieje się z plikiem XML</h2>
+            <h2 id="story-title">Jak plik XML zamienia się w fakturę</h2>
             <ol class="story-steps">
-              <li><b>Sprzedawca, numer i data</b><p>Z bloku <code>&lt;Podmiot1&gt;</code> i pól <code>P_1</code>, <code>P_2</code> powstaje nagłówek faktury.</p></li>
-              <li><b>Nabywca</b><p><code>&lt;Podmiot2&gt;</code> to Twoja firma albo Twój klient – z nazwą i NIP-em.</p></li>
-              <li><b>Pozycje</b><p>Każdy <code>&lt;FaWiersz&gt;</code> staje się wierszem tabeli: nazwa, ilość, cena, wartość.</p></li>
-              <li><b>Suma i kod QR</b><p>Kwoty z <code>P_13</code>, <code>P_14</code> i <code>P_15</code>, a obok kod weryfikacji KSeF, gotowy do druku.</p></li>
+              <li><b>Sprzedawca, numer i data</b><p>Dane z sekcji <code>&lt;Podmiot1&gt;</code> oraz pól <code>P_1</code> i <code>P_2</code> trafiają do nagłówka faktury.</p></li>
+              <li><b>Nabywca</b><p>Sekcja <code>&lt;Podmiot2&gt;</code> to nabywca, czyli Twoja firma albo Twój klient, z nazwą i NIP-em.</p></li>
+              <li><b>Pozycje</b><p>Każdy <code>&lt;FaWiersz&gt;</code> to osobny wiersz w tabeli: nazwa, ilość, cena i wartość.</p></li>
+              <li><b>Podsumowanie i kod QR</b><p>Kwoty z pól <code>P_13</code>, <code>P_14</code> i <code>P_15</code> tworzą podsumowanie. Obok pojawia się kod QR do weryfikacji w KSeF.</p></li>
             </ol>
           </div>
 
           <div class="story-visual" aria-hidden="true">
-            <pre class="xml-pane"><span class="ln">&lt;<span class="t">Faktura</span> <span class="a">xmlns</span>=<span class="v">"…/2025/06/25/13775/"</span>&gt;</span><span class="ln">  &lt;<span class="t">Podmiot1</span>&gt;</span><span class="ln" data-g="1">    &lt;<span class="t">NIP</span>&gt;<span class="v">1234563218</span>&lt;/<span class="t">NIP</span>&gt;</span><span class="ln" data-g="1">    &lt;<span class="t">Nazwa</span>&gt;<span class="v">Pracownia Glina sp. z o.o.</span>&lt;/<span class="t">Nazwa</span>&gt;</span><span class="ln">  &lt;/<span class="t">Podmiot1</span>&gt;</span><span class="ln">  &lt;<span class="t">Podmiot2</span>&gt;</span><span class="ln" data-g="2">    &lt;<span class="t">NIP</span>&gt;<span class="v">9876543210</span>&lt;/<span class="t">NIP</span>&gt;</span><span class="ln" data-g="2">    &lt;<span class="t">Nazwa</span>&gt;<span class="v">Kawiarnia Pod Lipą</span>&lt;/<span class="t">Nazwa</span>&gt;</span><span class="ln">  &lt;/<span class="t">Podmiot2</span>&gt;</span><span class="ln">  &lt;<span class="t">Fa</span>&gt;</span><span class="ln" data-g="1">    &lt;<span class="t">P_1</span>&gt;<span class="v">2026-12-04</span>&lt;/<span class="t">P_1</span>&gt;</span><span class="ln" data-g="1">    &lt;<span class="t">P_2</span>&gt;<span class="v">FV/2026/12/041</span>&lt;/<span class="t">P_2</span>&gt;</span><span class="ln" data-g="4">    &lt;<span class="t">P_13_1</span>&gt;<span class="v">1452.00</span>&lt;/<span class="t">P_13_1</span>&gt;</span><span class="ln" data-g="4">    &lt;<span class="t">P_14_1</span>&gt;<span class="v">333.96</span>&lt;/<span class="t">P_14_1</span>&gt;</span><span class="ln" data-g="4">    &lt;<span class="t">P_15</span>&gt;<span class="v">1785.96</span>&lt;/<span class="t">P_15</span>&gt;</span><span class="ln" data-g="3">    &lt;<span class="t">FaWiersz</span>&gt;</span><span class="ln" data-g="3">      &lt;<span class="t">P_7</span>&gt;<span class="v">Kubek ceramiczny 350 ml</span>&lt;/<span class="t">P_7</span>&gt;</span><span class="ln" data-g="3">      &lt;<span class="t">P_8B</span>&gt;<span class="v">24</span>&lt;/<span class="t">P_8B</span>&gt;&lt;<span class="t">P_9A</span>&gt;<span class="v">38.00</span>&lt;/<span class="t">P_9A</span>&gt;</span><span class="ln" data-g="3">    &lt;/<span class="t">FaWiersz</span>&gt;</span><span class="ln" data-g="3">    &lt;<span class="t">FaWiersz</span>&gt;</span><span class="ln" data-g="3">      &lt;<span class="t">P_7</span>&gt;<span class="v">Talerz deserowy 20 cm</span>&lt;/<span class="t">P_7</span>&gt;</span><span class="ln" data-g="3">      &lt;<span class="t">P_8B</span>&gt;<span class="v">12</span>&lt;/<span class="t">P_8B</span>&gt;&lt;<span class="t">P_9A</span>&gt;<span class="v">45.00</span>&lt;/<span class="t">P_9A</span>&gt;</span><span class="ln" data-g="3">    &lt;/<span class="t">FaWiersz</span>&gt;</span><span class="ln">  &lt;/<span class="t">Fa</span>&gt;</span><span class="ln">&lt;/<span class="t">Faktura</span>&gt;</span></pre>
+            <pre class="xml-pane"><span class="ln">&lt;<span class="t">Faktura</span> <span class="a">xmlns</span>=<span class="v">".../2025/06/25/13775/"</span>&gt;</span><span class="ln">  &lt;<span class="t">Podmiot1</span>&gt;</span><span class="ln" data-g="1">    &lt;<span class="t">NIP</span>&gt;<span class="v">1234563218</span>&lt;/<span class="t">NIP</span>&gt;</span><span class="ln" data-g="1">    &lt;<span class="t">Nazwa</span>&gt;<span class="v">Pracownia Glina sp. z o.o.</span>&lt;/<span class="t">Nazwa</span>&gt;</span><span class="ln">  &lt;/<span class="t">Podmiot1</span>&gt;</span><span class="ln">  &lt;<span class="t">Podmiot2</span>&gt;</span><span class="ln" data-g="2">    &lt;<span class="t">NIP</span>&gt;<span class="v">9876543210</span>&lt;/<span class="t">NIP</span>&gt;</span><span class="ln" data-g="2">    &lt;<span class="t">Nazwa</span>&gt;<span class="v">Kawiarnia Pod Lipą</span>&lt;/<span class="t">Nazwa</span>&gt;</span><span class="ln">  &lt;/<span class="t">Podmiot2</span>&gt;</span><span class="ln">  &lt;<span class="t">Fa</span>&gt;</span><span class="ln" data-g="1">    &lt;<span class="t">P_1</span>&gt;<span class="v">2026-12-04</span>&lt;/<span class="t">P_1</span>&gt;</span><span class="ln" data-g="1">    &lt;<span class="t">P_2</span>&gt;<span class="v">FV/2026/12/041</span>&lt;/<span class="t">P_2</span>&gt;</span><span class="ln" data-g="4">    &lt;<span class="t">P_13_1</span>&gt;<span class="v">1452.00</span>&lt;/<span class="t">P_13_1</span>&gt;</span><span class="ln" data-g="4">    &lt;<span class="t">P_14_1</span>&gt;<span class="v">333.96</span>&lt;/<span class="t">P_14_1</span>&gt;</span><span class="ln" data-g="4">    &lt;<span class="t">P_15</span>&gt;<span class="v">1785.96</span>&lt;/<span class="t">P_15</span>&gt;</span><span class="ln" data-g="3">    &lt;<span class="t">FaWiersz</span>&gt;</span><span class="ln" data-g="3">      &lt;<span class="t">P_7</span>&gt;<span class="v">Kubek ceramiczny 350 ml</span>&lt;/<span class="t">P_7</span>&gt;</span><span class="ln" data-g="3">      &lt;<span class="t">P_8B</span>&gt;<span class="v">24</span>&lt;/<span class="t">P_8B</span>&gt;&lt;<span class="t">P_9A</span>&gt;<span class="v">38.00</span>&lt;/<span class="t">P_9A</span>&gt;</span><span class="ln" data-g="3">    &lt;/<span class="t">FaWiersz</span>&gt;</span><span class="ln" data-g="3">    &lt;<span class="t">FaWiersz</span>&gt;</span><span class="ln" data-g="3">      &lt;<span class="t">P_7</span>&gt;<span class="v">Talerz deserowy 20 cm</span>&lt;/<span class="t">P_7</span>&gt;</span><span class="ln" data-g="3">      &lt;<span class="t">P_8B</span>&gt;<span class="v">12</span>&lt;/<span class="t">P_8B</span>&gt;&lt;<span class="t">P_9A</span>&gt;<span class="v">45.00</span>&lt;/<span class="t">P_9A</span>&gt;</span><span class="ln" data-g="3">    &lt;/<span class="t">FaWiersz</span>&gt;</span><span class="ln">  &lt;/<span class="t">Fa</span>&gt;</span><span class="ln">&lt;/<span class="t">Faktura</span>&gt;</span></pre>
 
             <div class="story-paper">
               <div class="ps ps-head" data-g="1">
@@ -183,49 +183,49 @@
     <section id="funkcje" class="wrap section" aria-labelledby="f-title">
       <div class="split">
         <header>
-          <h2 id="f-title" class="section-title">Wszystko, czego potrzeba przy fakturach KSeF.</h2>
-          <p class="section-lead">Bez konta, bez instalacji i bez wysyłania plików.</p>
+          <h2 id="f-title" class="section-title">Wszystko, czego potrzebujesz do faktur z KSeF.</h2>
+          <p class="section-lead">Nie musisz zakładać konta, niczego instalować ani nigdzie wysyłać plików.</p>
         </header>
         <ul class="feature-list">
           <li>
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="14" width="20" height="14" rx="2"/><path d="M10 14V10a6 6 0 0 1 12 0v4"/></svg>
-            <h3>Prywatność przede wszystkim</h3><p>Faktura jest czytana w Twojej przeglądarce. Nic nie trafia na żaden serwer.</p>
+            <h3>Pliki zostają u Ciebie</h3><p>Faktura otwiera się w Twojej przeglądarce i nie jest nigdzie wysyłana.</p>
           </li>
           <li>
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="9" height="9"/><rect x="19" y="4" width="9" height="9"/><rect x="4" y="19" width="9" height="9"/><path d="M19 19h4v4h-4zM25 25h3v3h-3zM25 19h3M19 26h3"/></svg>
-            <h3>Kod QR KSeF</h3><p>Kod weryfikacji (KOD I) zgodny ze specyfikacją MF, a pod nim numer KSeF.</p>
+            <h3>Kod QR do weryfikacji</h3><p>Kod QR (KOD I) zgodny ze specyfikacją Ministerstwa Finansów, a pod nim numer KSeF.</p>
           </li>
           <li>
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="5" width="24" height="22" rx="2"/><path d="M4 12h24M4 19h24M12 5v22M20 5v22"/></svg>
-            <h3>Excel i CSV</h3><p>Wiele faktur naraz: arkusz faktur i arkusz pozycji, gotowe do księgowania.</p>
+            <h3>Excel i CSV</h3><p>Eksportujesz wiele faktur naraz: osobny arkusz z fakturami i osobny z pozycjami. Gotowe do zaksięgowania.</p>
           </li>
           <li>
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c4 4 4 20 0 24M16 4c-4 4-4 20 0 24"/></svg>
-            <h3>Po angielsku</h3><p>Dla zagranicznego kontrahenta: wersja angielska albo dwujęzyczna. Dane faktury zostają bez zmian.</p>
+            <h3>Wersja angielska</h3><p>Dla kontrahenta z zagranicy: faktura po angielsku albo z opisami w obu językach. Same dane się nie zmieniają.</p>
           </li>
         </ul>
       </div>
 
-      <h2 id="s-title" class="section-title section-gap">Od pliku do PDF w czterech krokach.</h2>
+      <h2 id="s-title" class="section-title section-gap">Od pliku XML do PDF w czterech krokach.</h2>
       <ol class="steps" aria-labelledby="s-title">
-        <li><strong>Pobierz plik XML</strong> faktury z KSeF – z Aplikacji Podatnika KSeF, z programu księgowego albo z załącznika e-maila.</li>
-        <li><strong>Upuść plik</strong> w polu na górze strony. Narzędzie odczyta sprzedawcę, nabywcę, pozycje, stawki VAT, adnotacje i płatność.</li>
-        <li><strong>Wydrukuj lub zapisz PDF</strong> przyciskiem „Drukuj / zapisz PDF” (w oknie drukowania wybierz „Zapisz jako PDF”).</li>
-        <li><strong>Wyeksportuj wiele faktur naraz</strong> do Excela (arkusze „Faktury” i „Pozycje”) albo do CSV.</li>
+        <li><strong>Pobierz plik XML</strong> z Aplikacji Podatnika KSeF, z programu księgowego albo z maila od kontrahenta.</li>
+        <li><strong>Przeciągnij plik</strong> na pole u góry strony. Program odczyta dane sprzedawcy i nabywcy, pozycje, stawki VAT, adnotacje i informacje o płatności.</li>
+        <li><strong>Wydrukuj albo zapisz jako PDF.</strong> Kliknij „Drukuj / zapisz PDF”, a w oknie drukowania wybierz „Zapisz jako PDF”.</li>
+        <li><strong>Wyeksportuj faktury</strong> do Excela (arkusze „Faktury” i „Pozycje”) albo do pliku CSV. Możesz to zrobić dla wielu plików naraz.</li>
       </ol>
     </section>
 
     <section id="prywatnosc" class="privacy" aria-labelledby="p-title">
       <div class="wrap privacy-grid">
         <div>
-          <h2 id="p-title" class="section-title">Odłącz internet. Podgląd działa dalej.</h2>
-          <p>Faktury są przetwarzane wyłącznie lokalnie, w pamięci przeglądarki, i znikają po zamknięciu karty. Nie zapisujemy ich ani nie przesyłamy – nie ma serwera, który by je przyjął.</p>
-          <p class="offline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>Sprawdź sam: po załadowaniu strony wyłącz Wi-Fi.</p>
+          <h2 id="p-title" class="section-title">Działa nawet bez internetu.</h2>
+          <p>Faktury są otwierane tylko na Twoim komputerze, w pamięci przeglądarki, i znikają po zamknięciu karty. Niczego nie zapisujemy ani nie wysyłamy. Nie mamy nawet serwera, który mógłby te pliki odebrać.</p>
+          <p class="offline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>Sprawdź: otwórz stronę, wyłącz Wi-Fi i wczytaj fakturę.</p>
         </div>
         <ul class="facts">
           <li><b>0</b><span>plików wysłanych na serwer</span></li>
-          <li><b>0</b><span>kont – bez rejestracji i logowania</span></li>
-          <li><b>100%</b><span>lokalnie: podgląd, PDF, Excel i CSV</span></li>
+          <li><b>0</b><span>kont do zakładania, bez logowania</span></li>
+          <li><b>100%</b><span>pracy na Twoim komputerze: podgląd, PDF, Excel i CSV</span></li>
         </ul>
       </div>
     </section>
@@ -235,23 +235,23 @@
         <div class="pro-intro">
           <p class="pro-badge">Wkrótce</p>
           <h2 id="pro-title" class="section-title">Podgląd KSeF Pro dla firm i biur rachunkowych.</h2>
-          <p>Podstawowy podgląd zostaje darmowy. Przygotowujemy płatną wersję dla osób, które pracują z dziesiątkami lub setkami faktur. Zaznacz, co by Ci się przydało – zbudujemy najpierw to, czego potrzebujecie najbardziej.</p>
+          <p>Podstawowa wersja zostanie darmowa. Pracujemy nad płatną wersją dla osób, które mają do czynienia z dziesiątkami albo setkami faktur. Zaznacz, czego potrzebujesz. Zaczniemy od funkcji, które wybierzecie najczęściej.</p>
         </div>
         <form id="waitlist-form" class="waitlist" action="/api/waitlist" method="post" novalidate>
           <fieldset>
-            <legend>Co byłoby dla Ciebie przydatne?</legend>
-            <label><input type="checkbox" name="interests" value="bulk"> Wczytywanie całego folderu lub archiwum ZIP z fakturami</label>
-            <label><input type="checkbox" name="interests" value="presets"> Eksport gotowy do importu w programie księgowym (Optima, Symfonia, enova, wFirma…)</label>
-            <label><input type="checkbox" name="interests" value="pdf"> Hurtowy PDF – jeden plik albo ZIP z nazwami typu NIP_data_numer.pdf</label>
-            <label><input type="checkbox" name="interests" value="search"> Wyszukiwanie, filtry i podsumowania (np. VAT wg kontrahenta)</label>
+            <legend>Co by Ci się przydało?</legend>
+            <label><input type="checkbox" name="interests" value="bulk"> Wczytanie całego folderu albo archiwum ZIP z fakturami</label>
+            <label><input type="checkbox" name="interests" value="presets"> Eksport do importu w programie księgowym (Optima, Symfonia, enova, wFirma itp.)</label>
+            <label><input type="checkbox" name="interests" value="pdf"> Zbiorczy PDF: jeden plik albo ZIP z plikami nazwanymi np. NIP_data_numer.pdf</label>
+            <label><input type="checkbox" name="interests" value="search"> Wyszukiwarka, filtry i zestawienia (np. VAT według kontrahenta)</label>
             <label><input type="checkbox" name="interests" value="api"> Automatyczne pobieranie faktur z KSeF</label>
-            <label><input type="checkbox" name="interests" value="multi"> Obsługa wielu klientów i własne logo na wydrukach (biura rachunkowe)</label>
+            <label><input type="checkbox" name="interests" value="multi"> Wielu klientów w jednym miejscu i własne logo na wydrukach (dla biur rachunkowych)</label>
           </fieldset>
           <fieldset class="waitlist-row">
             <label>Kim jesteś?
               <select name="role">
                 <option value="firma">Firma / JDG</option>
-                <option value="biuro">Biuro rachunkowe / księgowa(y)</option>
+                <option value="biuro">Biuro rachunkowe / księgowość</option>
                 <option value="inne">Inne</option>
               </select>
             </label>
@@ -260,8 +260,8 @@
             </label>
             <label class="hp" aria-hidden="true">Strona www <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           </fieldset>
-          <label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>Zgadzam się na zapisanie mojego adresu e-mail i jednorazową wiadomość o starcie wersji Pro. Zgodę możesz wycofać w każdej chwili – szczegóły w <a href="polityka-prywatnosci/#lista">polityce prywatności</a>.</span></label>
-          <label class="consent"><input type="checkbox" name="interview" value="yes"> <span>(opcjonalnie) Możecie mnie poprosić o krótką rozmowę o tym, jak pracuję z fakturami KSeF.</span></label>
+          <label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>Zgadzam się na zapisanie mojego adresu e-mail i jedną wiadomość, gdy wersja Pro będzie gotowa. Zgodę mogę wycofać w każdej chwili. Szczegóły w <a href="polityka-prywatnosci/#lista">polityce prywatności</a>.</span></label>
+          <label class="consent"><input type="checkbox" name="interview" value="yes"> <span>(opcjonalnie) Możecie się ze mną skontaktować, żeby porozmawiać o tym, jak pracuję z fakturami z KSeF.</span></label>
           <p><button type="submit" class="cta solid">Zapisz mnie na listę</button></p>
           <p id="waitlist-status" class="waitlist-status" role="status" aria-live="polite"></p>
         </form>
@@ -272,44 +272,44 @@
       <div class="split">
         <header>
           <h2 id="q-title" class="section-title">Najczęstsze pytania</h2>
-          <p class="section-lead">Nie ma tu odpowiedzi? Napisz: <a href="mailto:kontakt@podgladksef.com">kontakt@podgladksef.com</a></p>
+          <p class="section-lead">Nie ma tu Twojego pytania? Napisz: <a href="mailto:kontakt@podgladksef.com">kontakt@podgladksef.com</a></p>
         </header>
         <div class="faq">
           <details>
             <summary>Jak otworzyć plik XML faktury z KSeF?</summary>
-            <p>Faktura w KSeF to plik XML zgodny ze schematem FA(3). Przeglądarka internetowa pokaże go tylko jako kod. Wczytaj go w tym narzędziu, a zobaczysz czytelną fakturę z tabelą pozycji i podsumowaniem VAT.</p>
+            <p>Faktura z KSeF to plik XML w formacie FA(3). Jeśli otworzysz go w przeglądarce albo w Notatniku, zobaczysz sam kod. Wczytaj go tutaj, a zobaczysz zwykłą fakturę z tabelą pozycji i podsumowaniem VAT.</p>
           </details>
           <details>
             <summary>Czy moja faktura jest gdzieś wysyłana?</summary>
-            <p>Nie. Plik jest czytany przez JavaScript bezpośrednio w Twojej przeglądarce. Strona nie ma serwera, który przyjmowałby pliki – możesz to sprawdzić, odłączając internet po załadowaniu strony.</p>
+            <p>Nie. Plik jest odczytywany bezpośrednio w Twojej przeglądarce. Strona nie ma serwera, który przyjmowałby pliki. Możesz to sprawdzić: po załadowaniu strony wyłącz internet i wczytaj fakturę.</p>
           </details>
           <details>
-            <summary>Jakie wersje faktur są obsługiwane?</summary>
-            <p>Struktura FA(3), obowiązująca w KSeF od 2026 r., oraz starsza FA(2). Elementy, których narzędzie nie zna, i tak są pokazane w sekcji „Pozostałe dane”, więc nic nie ginie.</p>
+            <summary>Jakie formaty faktur są obsługiwane?</summary>
+            <p>FA(3), czyli struktura obowiązująca w KSeF od 2026 roku, oraz starsza FA(2). Pola, których program nie rozpoznaje, i tak są pokazane w sekcji „Pozostałe dane”, więc nic nie ginie.</p>
           </details>
           <details>
-            <summary>Czy wydruk z tego narzędzia jest oficjalną wizualizacją faktury?</summary>
-            <p>Nie. To podgląd danych z pliku XML. Wiążąca jest faktura zapisana w KSeF. Podgląd dodaje jednak kod QR weryfikacji faktury (KOD I) zgodny ze specyfikacją Ministerstwa Finansów, a pod nim numer KSeF.</p>
+            <summary>Czy taki wydruk jest oficjalnym dokumentem?</summary>
+            <p>Nie. To podgląd danych z pliku XML, a wiążąca jest faktura zapisana w KSeF. Na wydruku jest jednak kod QR do weryfikacji faktury (KOD I) zgodny ze specyfikacją Ministerstwa Finansów, a pod nim numer KSeF.</p>
           </details>
           <details>
-            <summary>Jak działa kod QR weryfikacji faktury (KOD I)?</summary>
-            <p>Kod zawiera link do KSeF zbudowany z NIP sprzedawcy, daty wystawienia (pole P_1) i skrótu SHA-256 pliku XML. Po zeskanowaniu nabywca może sprawdzić, czy faktura jest w KSeF. Skrót zmienia się przy każdej zmianie pliku, więc kod jest poprawny tylko dla dokładnie tego pliku, który trafił do KSeF – nie edytuj go przed wczytaniem.</p>
+            <summary>Jak działa kod QR do weryfikacji faktury (KOD I)?</summary>
+            <p>Kod zawiera link do KSeF, który powstaje z NIP-u sprzedawcy, daty wystawienia (pole P_1) i skrótu SHA-256 pliku XML. Po zeskanowaniu kodu nabywca może sprawdzić, czy faktura jest w KSeF. Skrót zmienia się przy każdej zmianie pliku, dlatego kod jest poprawny tylko dla dokładnie tego pliku, który trafił do KSeF. Nie edytuj pliku przed wczytaniem.</p>
           </details>
           <details>
             <summary>Dlaczego pod kodem QR jest napis „OFFLINE”?</summary>
-            <p>Pod kodem umieszcza się numer KSeF faktury. Jeśli nie ma go w nazwie pliku, wpisz go w polu „Numer KSeF” obok kodu. Bez numeru specyfikacja przewiduje napis „OFFLINE”. Kodu II („CERTYFIKAT”) dla faktur offline narzędzie nie generuje – wymaga on certyfikatu KSeF wystawcy.</p>
+            <p>Pod kodem powinien być numer KSeF faktury. Jeśli nie ma go w nazwie pliku, wpisz go w polu „Numer KSeF” obok kodu. Bez numeru specyfikacja każe wpisać „OFFLINE”. Kodu II („CERTYFIKAT”) dla faktur offline nie generujemy, bo potrzebny jest do niego certyfikat KSeF wystawcy.</p>
           </details>
           <details>
-            <summary>Jak wyeksportować faktury KSeF do Excela?</summary>
-            <p>Wczytaj kilka plików XML naraz i kliknij „Excel (.xlsx)”. Dostaniesz arkusz „Faktury” (jeden wiersz na fakturę: numer, daty, NIP-y, netto, VAT, brutto, termin płatności, rachunek, link weryfikacyjny) i arkusz „Pozycje” (wszystkie pozycje wszystkich faktur). Pliki CSV używają średnika i przecinka dziesiętnego, więc otwierają się poprawnie w polskim Excelu.</p>
+            <summary>Jak wyeksportować faktury z KSeF do Excela?</summary>
+            <p>Wczytaj kilka plików XML naraz i kliknij „Excel (.xlsx)”. Dostaniesz arkusz „Faktury” (jeden wiersz na fakturę: numer, daty, NIP-y, netto, VAT, brutto, termin płatności, numer konta, link do weryfikacji) i arkusz „Pozycje” ze wszystkimi pozycjami ze wszystkich faktur. Pliki CSV mają średnik jako separator i przecinek dziesiętny, więc polski Excel otwiera je bez problemu.</p>
           </details>
           <details>
-            <summary>Czy mogę pokazać fakturę po angielsku zagranicznemu kontrahentowi?</summary>
-            <p>Tak. Po wczytaniu pliku wybierz „Język faktury”: English albo English + Polski (etykiety w dwóch językach). Dane z faktury zostają bez zmian, tłumaczone są tylko nagłówki i opisy pól. Eksport do Excela i CSV też będzie po angielsku.</p>
+            <summary>Czy mogę wysłać fakturę po angielsku kontrahentowi z zagranicy?</summary>
+            <p>Tak. Po wczytaniu pliku zmień „Język faktury” na English albo English + Polski (opisy w obu językach). Dane z faktury się nie zmieniają, tłumaczone są tylko nagłówki i nazwy pól. Eksport do Excela i CSV też będzie po angielsku.</p>
           </details>
           <details>
-            <summary>Gdzie jest numer KSeF faktury?</summary>
-            <p>Numer KSeF nadaje system po przyjęciu faktury, więc nie ma go w samym pliku XML. Jeśli nazwa pliku zawiera numer KSeF (tak nazywa pliki wiele programów), narzędzie pokaże go w nagłówku.</p>
+            <summary>Gdzie znajdę numer KSeF faktury?</summary>
+            <p>Numer KSeF nadaje system dopiero po przyjęciu faktury, dlatego nie ma go w samym pliku XML. Wiele programów dodaje go do nazwy pliku i wtedy pokazujemy go w nagłówku faktury.</p>
           </details>
         </div>
       </div>
@@ -320,7 +320,7 @@
     <div class="wrap">
       <p class="foot-word">Podgląd KSeF</p>
       <div class="foot-grid">
-        <p>Narzędzie niezależne – niepowiązane z Ministerstwem Finansów ani Krajową Administracją Skarbową. Podgląd ma charakter informacyjny.</p>
+        <p>Niezależne narzędzie, niezwiązane z Ministerstwem Finansów ani Krajową Administracją Skarbową. Podgląd ma charakter wyłącznie informacyjny.</p>
         <p class="foot-links"><a href="polityka-prywatnosci/">Polityka prywatności</a><a href="en/" hreflang="en" lang="en">English version</a></p>
       </div>
     </div>

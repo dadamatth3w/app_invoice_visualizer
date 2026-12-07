@@ -1,7 +1,7 @@
 /*
- * Minimal QR Code encoder (ISO/IEC 18004), byte mode only, versions 1–40.
+ * Minimal QR Code encoder (ISO/IEC 18004), byte mode only, versions 1-40.
  * Algorithm follows the well-known reference structure by Project Nayuki (MIT).
- * Usage: const qr = QrCode.encodeText('https://…', 'M'); qr.size; qr.get(x, y) -> boolean (dark)
+ * Usage: const qr = QrCode.encodeText('https://...', 'M'); qr.size; qr.get(x, y) -> boolean (dark)
  *        QrCode.toSvgElement(qr, { border: 4, scale: 4 })
  */
 'use strict';
@@ -37,7 +37,7 @@ const QrCode = (() => {
   const numDataCodewords = (ver, ecl) =>
     Math.floor(numRawDataModules(ver) / 8) - ECC_CODEWORDS_PER_BLOCK[ecl][ver] * NUM_ERROR_CORRECTION_BLOCKS[ecl][ver];
 
-  // ---------- Reed–Solomon over GF(2^8), polynomial 0x11D ----------
+  // ---------- Reed-Solomon over GF(2^8), polynomial 0x11D ----------
   function rsMultiply(x, y) {
     let z = 0;
     for (let i = 7; i >= 0; i--) {
@@ -256,7 +256,7 @@ const QrCode = (() => {
     return { version: ver, ecl, mask: best, size, get: (x, y) => x >= 0 && x < size && y >= 0 && y < size && modules[y][x] };
   }
 
-  // Penalty score per ISO/IEC 18004 (rules N1–N4), used only to pick the best mask.
+  // Penalty score per ISO/IEC 18004 (rules N1-N4), used only to pick the best mask.
   function penalty(m, size) {
     let result = 0;
     const line = (get) => {

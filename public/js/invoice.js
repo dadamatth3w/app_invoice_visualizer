@@ -86,10 +86,10 @@ const KsefInvoice = (() => {
     4: 'Dodatkowy nabywca',
     5: 'Wystawca faktury',
     6: 'Dokonujący płatności',
-    7: 'JST – wystawca',
-    8: 'JST – odbiorca',
-    9: 'Członek grupy VAT – wystawca',
-    10: 'Członek grupy VAT – odbiorca',
+    7: 'JST - wystawca',
+    8: 'JST - odbiorca',
+    9: 'Członek grupy VAT - wystawca',
+    10: 'Członek grupy VAT - odbiorca',
     11: 'Pracownik',
   };
   const RATE = {
@@ -115,12 +115,12 @@ const KsefInvoice = (() => {
     ['P_13_3', 'P_14_3', 'P_14_3W', '5%'],
     ['P_13_4', 'P_14_4', 'P_14_4W', '4% lub 3% (ryczałt taxi)'],
     ['P_13_5', 'P_14_5', null, 'Procedura szczególna (OSS)'],
-    ['P_13_6_1', null, null, '0% – dostawa krajowa'],
-    ['P_13_6_2', null, null, '0% – WDT'],
-    ['P_13_6_3', null, null, '0% – eksport'],
+    ['P_13_6_1', null, null, '0% - dostawa krajowa'],
+    ['P_13_6_2', null, null, '0% - WDT'],
+    ['P_13_6_3', null, null, '0% - eksport'],
     ['P_13_7', null, null, 'Zwolnione'],
-    ['P_13_8', null, null, 'Niepodlegające – poza krajem'],
-    ['P_13_9', null, null, 'Niepodlegające – usługi z art. 100 ust. 1 pkt 4'],
+    ['P_13_8', null, null, 'Niepodlegające - poza krajem'],
+    ['P_13_9', null, null, 'Niepodlegające - usługi z art. 100 ust. 1 pkt 4'],
     ['P_13_10', null, null, 'Odwrotne obciążenie'],
     ['P_13_11', null, null, 'Procedura marży'],
   ];
@@ -212,7 +212,7 @@ const KsefInvoice = (() => {
       'div',
       { class: 'party' },
       h('h4', null, title),
-      h('p', { class: 'party-name' }, txt(ids, 'Nazwa') || '—'),
+      h('p', { class: 'party-name' }, txt(ids, 'Nazwa') || '-'),
       kv([
         ...partyIds(ids),
         [t('Prefiks VAT'), txt(el, 'PrefiksPodatnika')],
@@ -294,9 +294,9 @@ const KsefInvoice = (() => {
     ].filter(([, v]) => v);
     return [
       is1(r, 'StanPrzed' + z) ? h('span', { class: 'badge warn' }, t('stan przed korektą')) : null,
-      h('span', null, txt(r, 'P_7' + z) || '—'),
+      h('span', null, txt(r, 'P_7' + z) || '-'),
       is1(r, 'P_12_Zal_15' + z) ? h('span', { class: 'badge' }, t('zał. 15')) : null,
-      meta.length ? h('small', { class: 'line-meta' }, meta.map(([k, v]) => `${k}: ${v}`).join(' · ')) : null,
+      meta.length ? h('small', { class: 'line-meta' }, meta.map(([k, v]) => `${k}: ${v}`).join('; ')) : null,
     ];
   }
 
@@ -311,8 +311,8 @@ const KsefInvoice = (() => {
         null,
         h('th', { scope: 'row' }, t(rowLabel)),
         h('td', { class: 'num' }, money(txt(fa, net) || '0')),
-        h('td', { class: 'num' }, vat ? money(txt(fa, vat) || '0') : '—'),
-        showPln ? h('td', { class: 'num' }, w && txt(fa, w) ? money(txt(fa, w)) : '—') : null,
+        h('td', { class: 'num' }, vat ? money(txt(fa, vat) || '0') : '-'),
+        showPln ? h('td', { class: 'num' }, w && txt(fa, w) ? money(txt(fa, w)) : '-') : null,
         h('td', { class: 'num' }, money(String(Math.round((n + v) * 100) / 100)))
       );
     });
@@ -360,10 +360,10 @@ const KsefInvoice = (() => {
     const zw = kid(a, 'Zwolnienie');
     if (is1(zw, 'P_19')) {
       const basis = txt(zw, 'P_19A') || txt(zw, 'P_19B') || txt(zw, 'P_19C');
-      items.push(basis ? t('Zwolnienie z VAT – podstawa: {0}', basis) : t('Zwolnienie z VAT'));
+      items.push(basis ? t('Zwolnienie z VAT - podstawa: {0}', basis) : t('Zwolnienie z VAT'));
     }
     if (is1(a, 'NoweSrodkiTransportu/P_22')) items.push(t('Wewnątrzwspólnotowa dostawa nowych środków transportu'));
-    if (is1(a, 'P_23')) items.push(t('Procedura uproszczona – transakcja trójstronna (WE)'));
+    if (is1(a, 'P_23')) items.push(t('Procedura uproszczona - transakcja trójstronna (WE)'));
     const pm = kid(a, 'PMarzy');
     if (is1(pm, 'P_PMarzy')) {
       const kind =
@@ -372,7 +372,7 @@ const KsefInvoice = (() => {
         (is1(pm, 'P_PMarzy_3_2') && 'dzieła sztuki') ||
         (is1(pm, 'P_PMarzy_3_3') && 'przedmioty kolekcjonerskie i antyki') ||
         '';
-      items.push(kind ? `${t('Procedura marży')} – ${t(kind)}` : t('Procedura marży'));
+      items.push(kind ? `${t('Procedura marży')} - ${t(kind)}` : t('Procedura marży'));
     }
     return items.length
       ? h('ul', { class: 'tags' }, items.map((i) => h('li', null, i)))
@@ -397,10 +397,10 @@ const KsefInvoice = (() => {
       const d = txt(tp, 'Termin');
       const opis = kid(tp, 'TerminOpis');
       const desc = opis ? [txt(opis, 'Ilosc'), txt(opis, 'Jednostka'), txt(opis, 'ZdarzeniePoczatkowe')].filter(Boolean).join(' ') : '';
-      return [date(d), desc].filter(Boolean).join(' – ');
+      return [date(d), desc].filter(Boolean).join(' - ');
     });
     const partial = kids(p, 'ZaplataCzesciowa').map(
-      (z) => `${money(txt(z, 'KwotaZaplatyCzesciowej'))} ${currency} – ${date(txt(z, 'DataZaplatyCzesciowej'))}`
+      (z) => `${money(txt(z, 'KwotaZaplatyCzesciowej'))} ${currency} - ${date(txt(z, 'DataZaplatyCzesciowej'))}`
     );
     const skonto = kid(p, 'Skonto');
     return section(
@@ -410,7 +410,7 @@ const KsefInvoice = (() => {
         [t('Zapłaty częściowe'), partial.length ? h('span', { class: 'multiline' }, partial.join('\n')) : ''],
         [t('Termin płatności'), terms.length ? h('span', { class: 'multiline' }, terms.join('\n')) : ''],
         [t('Forma płatności'), paymentFormLabel(p)],
-        [t('Skonto'), skonto ? `${txt(skonto, 'WysokoscSkonta')} – ${txt(skonto, 'WarunkiSkonta')}` : ''],
+        [t('Skonto'), skonto ? `${txt(skonto, 'WysokoscSkonta')} - ${txt(skonto, 'WarunkiSkonta')}` : ''],
         [t('Link do płatności'), txt(p, 'LinkDoPlatnosci')],
         [t('Identyfikator płatności KSeF'), txt(p, 'IPKSeF')],
       ]),
@@ -464,14 +464,14 @@ const KsefInvoice = (() => {
     const p1 = txt(fa, 'P_1');
     if (!nip || !p1) return null;
     if (!meta.sha256 || typeof QrCode === 'undefined') {
-      return h('div', { class: 'qr-box' }, h('p', { class: 'muted small' }, ui('Kod QR KSeF niedostępny – przeglądarka nie udostępnia funkcji SHA-256 (wymagane HTTPS).')));
+      return h('div', { class: 'qr-box' }, h('p', { class: 'muted small' }, ui('Kod QR KSeF niedostępny - przeglądarka nie udostępnia funkcji SHA-256 (wymagane HTTPS).')));
     }
 
     const state = { env: meta.qrEnv || 'prod', ksef: meta.ksefNumber || '' };
     const codeHolder = h('div', { class: 'qr-code' });
     const caption = h('figcaption', { class: 'qr-label mono' });
-    const link = h('a', { class: 'qr-link', target: '_blank', rel: 'noopener noreferrer' }, ui('Sprawdź fakturę w KSeF ↗'));
-    const warn = h('p', { class: 'qr-warn small', hidden: true }, ui('Nieprawidłowy format numeru KSeF – pod kodem pokazano „OFFLINE”.'));
+    const link = h('a', { class: 'qr-link', target: '_blank', rel: 'noopener noreferrer' }, ui('Sprawdź fakturę w KSeF'));
+    const warn = h('p', { class: 'qr-warn small', hidden: true }, ui('Nieprawidłowy format numeru KSeF - pod kodem pokazano „OFFLINE”.'));
     const ksefInput = h('input', {
       type: 'text', class: 'qr-input mono', value: state.ksef, spellcheck: 'false', autocomplete: 'off',
       placeholder: '1234567890-20260101-XXXXXXXXXXXX-XX', 'aria-label': ui('Numer KSeF faktury'),
@@ -577,14 +577,14 @@ const KsefInvoice = (() => {
           'div',
           null,
           h('p', { class: 'inv-kind' }, kindLabel(kind) || t('Faktura')),
-          h('h2', null, `${t('Nr')} ${txt(fa, 'P_2') || '—'}`),
+          h('h2', null, `${t('Nr')} ${txt(fa, 'P_2') || '-'}`),
           meta.ksefNumber ? h('p', { class: 'mono ksef-no' }, `${t('Numer KSeF')}: ${meta.ksefNumber}`) : null
         ),
         kv([
           [t('Data wystawienia'), date(txt(fa, 'P_1'))],
           [t('Miejsce wystawienia'), txt(fa, 'P_1M')],
           [t('Data dostawy / wykonania'), date(txt(fa, 'P_6'))],
-          [t('Okres'), okres ? `${date(txt(okres, 'P_6_Od'))} – ${date(txt(okres, 'P_6_Do'))}` : ''],
+          [t('Okres'), okres ? `${date(txt(okres, 'P_6_Od'))} - ${date(txt(okres, 'P_6_Do'))}` : ''],
           [t('Waluta'), currency],
           [t('Kurs waluty'), txt(fa, 'KursWalutyZ')],
           [t('Nr WZ'), kids(fa, 'WZ').map((w) => w.textContent.trim()).join(', ')],
@@ -640,7 +640,7 @@ const KsefInvoice = (() => {
           [t('System'), txt(root, 'Naglowek/SystemInfo')],
           [t('SHA-256 pliku'), meta.sha256 ? h('span', { class: 'mono' }, meta.sha256) : ''],
         ]),
-        h('p', { class: 'muted small' }, t('Wizualizacja przygotowana w przeglądarce na podstawie pliku XML. Nie jest dokumentem urzędowym – wiążąca jest faktura w KSeF.'))
+        h('p', { class: 'muted small' }, t('Wizualizacja przygotowana w przeglądarce na podstawie pliku XML. Nie jest dokumentem urzędowym - wiążąca jest faktura w KSeF.'))
       )
     );
   }

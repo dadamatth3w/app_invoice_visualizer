@@ -5,7 +5,7 @@
 'use strict';
 
 const InvoiceExport = (() => {
-  // Column definitions: [key, header, type] — type: 'text' | 'money' | 'number' | 'date'
+  // Column definitions: [key, header, type] - type: 'text' | 'money' | 'number' | 'date'
   const INVOICE_COLUMNS = [
     ['fileName', 'Plik', 'text'],
     ['ksefNumber', 'Numer KSeF', 'text'],

@@ -5,7 +5,7 @@
   const { parse, render, extract, ksefNumberFromName, h } = KsefInvoice;
   const { ui } = I18n;
   const loaded = new WeakMap(); // card element -> { parsed, meta } for exports and re-rendering
-  const MAX_SIZE = 10 * 1024 * 1024; // 10 MB – generous for an invoice XML
+  const MAX_SIZE = 10 * 1024 * 1024; // 10 MB - generous for an invoice XML
   const LANG_KEY = `ksef-viewer.invoice-lang.${I18n.pageLang}`; // remembered per page language
 
   const dropzone = document.getElementById('dropzone');
@@ -158,7 +158,7 @@
     try {
       saved = localStorage.getItem(LANG_KEY);
     } catch {
-      /* storage blocked – use the page default */
+      /* storage blocked - use the page default */
     }
     I18n.mode = saved || I18n.pageLang;
     if (!langSelect) return;

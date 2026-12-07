@@ -9,14 +9,14 @@
   const en = document.documentElement.lang === 'en';
 
   const MSG = en ? {
-    sending: 'Sending…',
-    ok: 'Thank you! You are on the list – we will e-mail you when Pro is ready.',
+    sending: 'Sending...',
+    ok: 'Thank you! You are on the list. We will e-mail you when Pro is ready.',
     email: 'Please enter a valid e-mail address.',
     consent: 'Please tick the consent box so we can e-mail you.',
     fail: 'Sorry, the sign-up did not go through. Please try again later.',
   } : {
-    sending: 'Wysyłanie…',
-    ok: 'Dziękujemy! Jesteś na liście – napiszemy, gdy wersja Pro będzie gotowa.',
+    sending: 'Wysyłanie...',
+    ok: 'Dziękujemy! Zapisaliśmy Cię na listę. Napiszemy, gdy wersja Pro będzie gotowa.',
     email: 'Wpisz poprawny adres e-mail.',
     consent: 'Zaznacz zgodę, abyśmy mogli do Ciebie napisać.',
     fail: 'Nie udało się zapisać. Spróbuj ponownie później.',

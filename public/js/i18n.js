@@ -2,7 +2,7 @@
  * Translations. Keys are the Polish source strings used in the code.
  *  - I18n.t(key, ...args): invoice content, follows I18n.mode: 'pl' | 'en' | 'en-pl' (bilingual "English / Polski")
  *  - I18n.ui(key, ...args): page chrome, follows the page language (<html lang>), never bilingual
- * Placeholders {0}, {1}… are replaced with args. Missing translations fall back to Polish.
+ * Placeholders {0}, {1}... are replaced with args. Missing translations fall back to Polish.
  */
 'use strict';
 
@@ -27,8 +27,8 @@ const I18n = (() => {
     // Third-party roles
     'Faktor': 'Factor', 'Odbiorca': 'Recipient', 'Podmiot pierwotny': 'Original entity',
     'Dodatkowy nabywca': 'Additional buyer', 'Wystawca faktury': 'Invoice issuer', 'Dokonujący płatności': 'Payer',
-    'JST – wystawca': 'Local government unit – issuer', 'JST – odbiorca': 'Local government unit – recipient',
-    'Członek grupy VAT – wystawca': 'VAT group member – issuer', 'Członek grupy VAT – odbiorca': 'VAT group member – recipient',
+    'JST - wystawca': 'Local government unit - issuer', 'JST - odbiorca': 'Local government unit - recipient',
+    'Członek grupy VAT - wystawca': 'VAT group member - issuer', 'Członek grupy VAT - odbiorca': 'VAT group member - recipient',
     'Pracownik': 'Employee', 'Inna rola': 'Other role',
     'GTIN': 'GTIN', 'PKWiU': 'PKWiU', 'CN': 'CN', 'GTU': 'GTU',
     // Rates
@@ -36,10 +36,10 @@ const I18n = (() => {
     'zw.': 'exempt', 'o.o.': 'reverse charge', 'np.': 'out of scope', 'np. (art. 100)': 'out of scope (art. 100)',
     // VAT summary rows
     '23% lub 22%': '23% or 22%', '8% lub 7%': '8% or 7%', '4% lub 3% (ryczałt taxi)': '4% or 3% (taxi flat rate)',
-    'Procedura szczególna (OSS)': 'Special scheme (OSS)', '0% – dostawa krajowa': '0% – domestic supply',
-    '0% – WDT': '0% – intra-EU supply', '0% – eksport': '0% – export', 'Zwolnione': 'Exempt',
-    'Niepodlegające – poza krajem': 'Out of scope – outside Poland',
-    'Niepodlegające – usługi z art. 100 ust. 1 pkt 4': 'Out of scope – services under art. 100(1)(4)',
+    'Procedura szczególna (OSS)': 'Special scheme (OSS)', '0% - dostawa krajowa': '0% - domestic supply',
+    '0% - WDT': '0% - intra-EU supply', '0% - eksport': '0% - export', 'Zwolnione': 'Exempt',
+    'Niepodlegające - poza krajem': 'Out of scope - outside Poland',
+    'Niepodlegające - usługi z art. 100 ust. 1 pkt 4': 'Out of scope - services under art. 100(1)(4)',
     'Odwrotne obciążenie': 'Reverse charge', 'Procedura marży': 'Margin scheme',
     // Header / sections
     'Nr': 'No.', 'Data wystawienia': 'Issue date',
@@ -52,8 +52,8 @@ const I18n = (() => {
     'Pozostałe dane faktury': 'Other invoice data', 'Załącznik': 'Attachment', 'Inne elementy': 'Other elements',
     'Stopka': 'Footer', 'Pełna nazwa': 'Full name', 'Plik': 'File', 'Schemat': 'Schema', 'Wytworzono': 'Generated',
     'System': 'System', 'SHA-256 pliku': 'File SHA-256',
-    'Wizualizacja przygotowana w przeglądarce na podstawie pliku XML. Nie jest dokumentem urzędowym – wiążąca jest faktura w KSeF.':
-      'Visualisation generated in the browser from the XML file. It is not an official document – the invoice stored in KSeF is binding.',
+    'Wizualizacja przygotowana w przeglądarce na podstawie pliku XML. Nie jest dokumentem urzędowym - wiążąca jest faktura w KSeF.':
+      'Visualisation generated in the browser from the XML file. It is not an official document - the invoice stored in KSeF is binding.',
     'Nieznana wersja schematu ({0}). Część danych może być pokazana w formie surowej.':
       'Unknown schema version ({0}). Some data may be shown in raw form.',
     // Parties
@@ -74,9 +74,9 @@ const I18n = (() => {
     // Annotations
     'Brak adnotacji w pliku.': 'No annotations in the file.', 'Metoda kasowa': 'Cash accounting',
     'Samofakturowanie': 'Self-billing', 'Mechanizm podzielonej płatności': 'Split payment mechanism',
-    'Zwolnienie z VAT': 'VAT exemption', 'Zwolnienie z VAT – podstawa: {0}': 'VAT exemption – legal basis: {0}',
+    'Zwolnienie z VAT': 'VAT exemption', 'Zwolnienie z VAT - podstawa: {0}': 'VAT exemption - legal basis: {0}',
     'Wewnątrzwspólnotowa dostawa nowych środków transportu': 'Intra-EU supply of new means of transport',
-    'Procedura uproszczona – transakcja trójstronna (WE)': 'Simplified triangular transaction (EU)', 'biura podróży': 'travel agencies',
+    'Procedura uproszczona - transakcja trójstronna (WE)': 'Simplified triangular transaction (EU)', 'biura podróży': 'travel agencies',
     'towary używane': 'second-hand goods', 'dzieła sztuki': 'works of art',
     'przedmioty kolekcjonerskie i antyki': "collectors' items and antiques",
     'Brak szczególnych adnotacji.': 'No special annotations.',
@@ -105,7 +105,7 @@ const I18n = (() => {
     'Data otrzymania zapłaty': 'Payment received on', 'Kwota zapłaty': 'Payment amount',
     'Nr KSeF faktury zaliczkowej': 'KSeF no. of the advance invoice', 'Nr faktury zaliczkowej': 'Advance invoice no.',
     'Faktura zaliczkowa spoza KSeF': 'Advance invoice outside KSeF', 'Zwrot akcyzy': 'Excise refund',
-    'Faktura do paragonu': 'Invoice for a receipt', 'Powiązania między nabywcą a dostawcą': 'Related parties (buyer–supplier)',
+    'Faktura do paragonu': 'Invoice for a receipt', 'Powiązania między nabywcą a dostawcą': 'Related parties (buyer-supplier)',
     'Dane sprzedawcy na fakturze korygowanej': 'Seller data on the corrected invoice',
     'Dane nabywcy na fakturze korygowanej': 'Buyer data on the corrected invoice',
     'Dane identyfikacyjne': 'Identification data', 'Nazwa': 'Name', 'Kraj': 'Country', 'Adres (cd.)': 'Address (cont.)',
@@ -128,10 +128,10 @@ const I18n = (() => {
     'Plik nie jest poprawnym dokumentem XML.': 'The file is not a valid XML document.',
     'To nie jest faktura ustrukturyzowana KSeF (główny element: <{0}>).': 'This is not a KSeF structured invoice (root element: <{0}>).',
     ' Wygląda na UPO (urzędowe poświadczenie odbioru), a nie na fakturę.': ' It looks like a UPO (official receipt confirmation), not an invoice.',
-    'Kod QR KSeF niedostępny – przeglądarka nie udostępnia funkcji SHA-256 (wymagane HTTPS).':
-      'KSeF QR code unavailable – the browser does not provide SHA-256 (HTTPS required).',
-    'Sprawdź fakturę w KSeF ↗': 'Verify invoice in KSeF ↗',
-    'Nieprawidłowy format numeru KSeF – pod kodem pokazano „OFFLINE”.': 'Invalid KSeF number format – "OFFLINE" is shown under the code.',
+    'Kod QR KSeF niedostępny - przeglądarka nie udostępnia funkcji SHA-256 (wymagane HTTPS).':
+      'KSeF QR code unavailable - the browser does not provide SHA-256 (HTTPS required).',
+    'Sprawdź fakturę w KSeF': 'Verify invoice in KSeF',
+    'Nieprawidłowy format numeru KSeF - pod kodem pokazano „OFFLINE”.': 'Invalid KSeF number format - "OFFLINE" is shown under the code.',
     'Numer KSeF faktury': 'Invoice KSeF number', 'Środowisko KSeF': 'KSeF environment', 'Środowisko': 'Environment',
     'Produkcyjne': 'Production', 'Demo': 'Demo', 'Testowe': 'Test',
     'Kod I (weryfikacja faktury) zgodny ze specyfikacją MF. Jest poprawny tylko dla dokładnie tego pliku XML, który trafił do KSeF.':
